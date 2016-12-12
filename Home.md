@@ -20,4 +20,4 @@ Visit [Product Specification](http://j3.rf-explorer.com/60-rfe/specifications/18
 ## Examples
 
 * [RFE_IoT_GetPeak](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example)
-* RFE_IoT_SweepAndChangeConfig
+* [RFE_IoT_SweepAndChangeConfig](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_SweepAndChangeConfig-example)

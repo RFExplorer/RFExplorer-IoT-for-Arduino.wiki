@@ -74,7 +74,7 @@ Para el tiempo de monitorización en su programa utilice la función micros() de
 
 ### Función `void changeBaudrate(uint32_t nbaudrate)`
 
-Cambia la velocidad de comunicación con la UART principal.
+Cambia la velocidad de comunicación de RF Explorer con la UART principal. El cambio es inmediato y se pierde con un reset.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|

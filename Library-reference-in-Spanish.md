@@ -29,13 +29,27 @@ Para el caso específico de la librería RF Explorer 3G+ IoT, usando como base e
 
 ## Descripción del bucle de captura
 
-Probablemente el aspecto mas importante es entender cómo se capturan los datos continuamente desde el módulo analizador RF Explorer 3G+ IoT.
+Probablemente el aspecto más importante es entender cómo se capturan los datos continuamente desde el módulo analizador RF Explorer 3G+ IoT. Las dos funciones que gestionan la captura de información entre el módulo RF y el sketch de Arduino son:
+
+* **`updateBuffer()`**: Esta función obtiene los bytes capturados por la UART de Arduino y los almacena internamente en el buffer interno de la librería IoT.
+* **`processReceivedString()`**: Esta función procesa todos los bytes almacenados internamente y los convierte en los datos y comandos de alto nivel que puede usar el sketch de Arduino.
+
+Ambas funciones descritas arriba deben ser ejecutadas periódicamente en la función `loop()` del Sketch, para asegurarnos de que toda la información transmitida por el módulo RF es correctamente capturada y procesada. Si dichas funciones no son llamadas con la suficiente regularidad, la información transmitida por el módulo puede perderse total o parcialmente.
+
+### Implementación correcta del bucle de captura en un Sketch
 
 ## Class RFExplorer_3GP_IoT
 
-### Funcion `void changeBaudrate(uint32_t nbaudrate)`
+### Función `void changeBaudrate(uint32_t nbaudrate)`
+
+Cambia la velocidad de comunicación con la UART principal.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
 | Retorno | void | - |
 | nbaudrate | uint32_t | Nueva velocidad (bps) para la comunicación asíncrona con la UART. Las velocidades de transmisión disponibles para Arduinos de 8 bit (como Seeeduino) son: 2400, 4800, 9600, 19200, 38400, 57600. Para Arduino DUE (u otros modelos basados en ARM) es posible alcanzar una velocidad de 115200 |
+
+Ejemplo: 
+
+`changeBaudrate(115200)`
+

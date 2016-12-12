@@ -1,24 +1,26 @@
 # Referencia de la librería RF Explorer IoT para Arduino
 
-Versions:
+Versiones:
 
 * 1.0.1611.1
 * 1.0.1612.1
 
 ## Descripción
 
-Para un uso sencillo y potente de los módulos RF Explorer IoT en Arduino, se ha creado una librería nativa organizada en clases y funciones. El uso en Arduino es muy intuitivo y fácil de utilizar.
+Para un uso sencillo y potente de los módulos RF Explorer IoT en Arduino, se ha creado una librería nativa organizada en clases y funciones. El uso en Arduino es intuitivo y sencillo.
 
-Recomendamos el uso de los ejemplos para entender mejor el uso de la librería.
+Recomendamos el uso de los siguientes ejemplos para entender mejor el uso de la librería.
 
-* Ejemplo RFE_IoT_GetPeak
-* Ejemplo RFE_IoT_SweepAndChangeConfig
+* [Ejemplo RFE_IoT_GetPeak](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example)
+* [Ejemplo RFE_IoT_SweepAndChangeConfig](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_SweepAndChangeConfig-example)
 
 La estructura de funcionamiento sigue el mismo sistema que todos los sketch para Arduino: el uso de las funciones estándar `setup()` y `loop()`. 
 
 Tradicionalmente, en `setup()` se realiza la configuración del Arduino, por ejemplo, se dice que pines son de entrada y cuales son de salida. En nuestro caso particular se configura el módulo RF Explorer 3G+ IoT. Por otro lado, el loop es el código que se estará ejecutando continuamente, por ejemplo obtener el máximo de una señal.
 
 Para el caso específico de la librería RF Explorer 3G+ IoT, usando como base el ejemplo RFE_IoT_GetPeak en un Arduino DUE, la estructura del sketch es la siguiente:
+
+![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/ArduinoSketchSequenceSmall.png)
 
 * **`setup()`**:
  * Inicializa el Hardware y las comunicaciones UART
@@ -32,7 +34,7 @@ Para el caso específico de la librería RF Explorer 3G+ IoT, usando como base e
 
 ## Descripción del bucle de captura
 
-Probablemente el aspecto más importante es entender cómo se capturan los datos continuamente desde el módulo analizador RF Explorer 3G+ IoT. Las dos funciones que gestionan la captura de información entre el módulo RF y el sketch de Arduino son:
+Probablemente el aspecto más importante de entender es, cómo se capturan los datos continuamente desde el módulo analizador RF Explorer 3G+ IoT. Las dos funciones que gestionan la captura de información entre el módulo RF y el sketch de Arduino son:
 
 * **`updateBuffer()`**: Esta función obtiene los bytes capturados por la UART de Arduino y los almacena internamente en el buffer interno de la librería IoT.
 * **`processReceivedString()`**: Esta función procesa todos los bytes almacenados internamente y los convierte en los datos y comandos de alto nivel que puede usar el sketch de Arduino.
@@ -59,7 +61,7 @@ Con este tipo de retrasos, la UART normalmente se desborda y algunos bytes se pe
 
 ![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/arduino_loop_example_wrong_out.png)
 
-En esta imagen del Serial Monitor podemos ver que, tras los caracteres de inicio de programa, aparecen mensajes de “Error: 20” y ninguno de procesamiento del espectro. Si consultamos el apartado Manejo de errores veremos que es un RFE_IGNORE que significa que el dispositivo se encuentra esperando para obtener más información de una cabecera cortada.
+En esta imagen del Serial Monitor podemos ver que, tras los caracteres de inicio de programa, aparecen mensajes de “Error: 20” y ninguno de procesamiento del espectro. Si consultamos el apartado [Manejo de errores](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish/_edit#manejo-de-errores-rfexplorer_3gp_iot) veremos que es un RFE_IGNORE que significa que el dispositivo se encuentra esperando para obtener más información de una cabecera cortada.
 
 **Como solucionar errores en el bucle de captura**: 
 * Utilizar un código sin retrasos ni esperas activas (procesamiento mas rápido)
@@ -70,10 +72,24 @@ En esta imagen del Serial Monitor podemos ver que, tras los caracteres de inicio
 Nota:
 Para el tiempo de monitorización en su programa utilice la función micros() de la referencia de lenguaje Arduino. https://www.arduino.cc/en/Reference/Micros  Esta función devuelve el número de microsegundos desde que la placa Arduino empezó a ejecutar el programa, por tanto puede ser utilizada para diagnosticar tiempos de ejecución. 
 
-
-
 ***
 ## Class RFExplorer_3GP_IoT
+
+### Función `void init()`
+
+Inicializa los elementos necesarios (comunicación, variables miembro...) en el RF Explorer 3G+ IoT. Llame a esta función una vez. Siempre al principio.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno | void | - |
+
+### Función `void resetHardware()`
+
+Coloca el pin de Reset de RFExplorer 3G+ IoT a nivel bajo durante un tiempo determinado. Se recomiendan 5 segundos. Provoca un Reinicio hardware en el módulo MWSUB3G
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno | void | - |
 
 ### Función `void changeBaudrate(uint32_t nbaudrate)`
 
@@ -102,7 +118,7 @@ Ejemplo:
 
 `changeNumberSteps(240)`
 
-### Función `requestConfig()`
+### Función `void requestConfig()`
 
 Comando de petición de configuración en RF Explorer 3G+ IoT. Con este comando se recibe la configuración actual de la unidad.
 
@@ -158,21 +174,19 @@ Introduce los valores recibidos por el puerto serie en almacenándolo en un Buff
 
 ### Función `uint8_t processReceivedString()`
 
-Función que procesa los diferentes tipos de mensajes en RFExplorer que se almacenan en el Buffer Circular. Además gestiona el manejo de errores. Función crítica.
+Función que procesa los diferentes [Tipos de Mensajes](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish/_edit#tipos-de-mensajes-rfexplorer_3gp_iot) en RFExplorer que se almacenan en el Buffer Circular. Además gestiona el [Manejo de errores](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish/_edit#manejo-de-errores-rfexplorer_3gp_iot). Función crítica.
 Este método almacena información en la clase RFEConfiguration (última configuración del dispositivo) y en la clase RFESweepData (último conjunto de datos válidos). 
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
-| Retorno |uint8_t |0 si es posible procesar. Ver [Manejo de errores](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference) en otro caso |
+| Retorno |uint8_t |0 si es posible procesar. Ver [Manejo de errores](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish/_edit#manejo-de-errores-rfexplorer_3gp_iot) en otro caso |
 
 ### Función `uint8_t getLastMessage()`
 
 Devuelve el tipo de mensaje del último proceso realizado en processReceivedString(). Identifica por tanto el tipo de información recibida para actuar en cada caso.
 Los tipos válidos de mensajes son constantes como:
 _CONFIG_MESSAGE / _SWEEP_MESSAGE / _MODEL_MESSAGE / _UNKNOWN_MESSAGE/_ERROR_MESSAGE / _SERIALNUMBER_MESSAGE
-Puede ampliar información en el apartado Tipos de mensajes
-
-| Parámetro | Tipo | Descripción |
+Puede ampliar información en el apartado [Tipos de Mensajes](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish/_edit#tipos-de-mensajes-rfexplorer_3gp_iot)| Parámetro | Tipo | Descripción |
 |---|---|---|
 | Retorno | uint8_t | 0 si es éxito |
 
@@ -197,27 +211,58 @@ Obtiene el valor máximo de la amplitud de datos y la frecuencia correspondiente
 ### Función `RFEConfiguration* getConfiguration()`
 
 Acceso de lectura al objeto interno.
-Devuelve el sistema de objetos para usar métodos y propiedades de la clase RFE_Configuration.
+Devuelve el sistema de objetos para usar métodos y propiedades de la clase RFEConfiguration.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
-| Retorno | RFEConfiguration*| Sistema de objetos para usar métodos y propiedades de la clase RFE_Configuration|
+| Retorno | RFEConfiguration*| Sistema de objetos para usar métodos y propiedades de la clase RFEConfiguration|
 
 ### Función `RFESweepData* getSweepData()`
 
-Función que procesa los diferentes tipos de mensajes en RFExplorer que se almacenan en el Buffer Circular. Además gestiona el manejo de errores. Función crítica.
-Este método almacena información en la clase RFEConfiguration (última configuración del dispositivo) y en la clase RFESweepData (último conjunto de datos válidos). 
+Acceso de lectura al objeto interno.
+Devuelve el sistema de objetos para usar métodos y propiedades de la clase RFESweepData.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
-| Retorno | RFESweepData*| Sistema de objetos para usar métodos y propiedades de la clase RFE_SweepData|
+| Retorno | RFESweepData*| Sistema de objetos para usar métodos y propiedades de la clase RFESweepData|
 
-### Función `HardwareSerial& getMonitorSerial()`
+### Función `getMonitorSerial()`
 
-Acceso al objeto interno de la clase HardwareSerial.
+Acceso al objeto interno.
 Utilizado para realizar prints en el Serial Monitor de los distintos tipos de Serial que posee Arduino. En el caso del Due se encapsula el HardwareSerial. Para más información mirar la referencia https://www.arduino.cc/en/Reference/Serial 
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
-| Retorno | HardwareSerial&| Encapsula el objeto Serial|
+| Retorno | HardwareSerial&| Encapsula el objeto Serial3 si es Arduino Due|
+| Retorno | SoftwareSerial&| Encapsula el objeto Software Serial si es Arduino Small Factor|
+
+## Tipos de Mensajes RFExplorer_3GP_IoT
+
+
+| Número de Mensaje | Código de mensaje | Explicación|
+|---|---|---|
+| 1 | _CONFIG_MESSAGE		| Mensaje RFEConfiguration
+| 2 | _SWEEP_MESSAGE		| Mensaje RFESweepData
+| 3	| _MODEL_MESSAGE		| Modelo de RFExplorer
+| 4	| _UNKNOWN_MESSAGE		| Mensaje no procesado y desconocido
+| 5	| _ERROR_MESSAGE 		| Error. Mirar sección [Manejo de errores](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish/_edit#manejo-de-errores-rfexplorer_3gp_iot)| 6	| _SERIALNUMBER_MESSAGE | Serial Number RFExplorer 3G+ IoT
+
+## Manejo de Errores RFExplorer_3GP_IoT
+
+
+| Número de Mensaje | Código de mensaje | Explicación|
+|---|---|---|
+| 0  |	_RFE_SUCCESS                     |    	Procesamiento correcto
+| 1  |	_RFE_ERROR                       |    	Error General. No usado
+| 3  |	_RFE_ERROR_UNEXPECTED_CHARACTER  |    	El carácter recibido no es correcto.  El mensaje es descartado
+| 4  |	_RFE_ERROR_UNEXPECTED_SIZE       |	El tamaño del mensaje no es adecuado
+| 5  |	_RFE_ERROR_STRING_OVERFLOW       |    	El almacenamiento de memoria está saturado. Es un error crítico
+| 10 |	_RFE_ERROR_CONFIG                |    	RFEConfiguration es incorrecto.
+| 11 |	_RFE_ERROR_SWEEP_BAD_CONFIG      |    	RFESweepData es incorrecto porque el RFEConfiguration previo es incorrecto. El método previo processReceivedString() devuelve _RFE_ERROR_CONFIG y RFESweepData es totalmente descartado  
+| 12 |	_RFE_ERROR_DEVICE_INCORRECT      |    	El dispositivo no es un RF Explorer 3G+ IoT para Arduino
+| 20 |	_RFE_IGNORE                      |    	No es un error Es información de procesamiento. Significa que no se han recibido suficientes bytes para finalizar un procesamiento.
+| 21 |	_RFE_NOT_MESSAGE                 |    	El mensaje que se intenta procesar no es reconocido por la librería
+
+
+
 

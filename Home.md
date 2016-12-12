@@ -15,7 +15,7 @@ Visit [Product Specification](http://j3.rf-explorer.com/60-rfe/specifications/18
 ## Library reference
 
 * Library reference in English
-* Library reference in Spanish
+* [Library reference in Spanish](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish) 
 
 ## Examples
 

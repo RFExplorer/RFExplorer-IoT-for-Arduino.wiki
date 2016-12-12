@@ -56,6 +56,20 @@ Con este tipo de retrasos, la UART normalmente se desborda y algunos bytes se pe
 
 ![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/arduino_loop_example_wrong_output.png)
 
+En esta imagen del Serial Monitor podemos ver que, tras los caracteres de inicio de programa, aparecen mensajes de “Error: 20” y ninguno de procesamiento del espectro. Si consultamos el apartado Manejo de errores veremos que es un RFE_IGNORE que significa que el dispositivo se encuentra esperando para obtener más información de una cabecera cortada.
+
+**Como solucionar errores en el bucle de captura**: 
+* Utilizar un código sin retrasos ni esperas activas (procesamiento mas rápido)
+* Seleccionar baudrates  de menor velocidad
+* Mejorar el rendimiento del sketch
+* Detener temporalmente la comunicación con el módulo RF usando funciones `setHold()` y `setRun()`
+
+Nota:
+Para el tiempo de monitorización en su programa utilice la función micros() de la referencia de lenguaje Arduino. https://www.arduino.cc/en/Reference/Micros  Esta función devuelve el número de microsegundos desde que la placa Arduino empezó a ejecutar el programa, por tanto puede ser utilizada para diagnosticar tiempos de ejecución. 
+
+
+
+***
 ## Class RFExplorer_3GP_IoT
 
 ### Función `void changeBaudrate(uint32_t nbaudrate)`

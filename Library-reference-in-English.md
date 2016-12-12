@@ -1,1 +1,87 @@
-d
+Version: 1.0.1611.1
+
+## Description
+
+To allow an easy as well as powerful use of RF Explorer 3G+ IoT modules, we developed a native Arduino library organized in classes and functions. Using the Arduino library is intuitive and straightforward.
+
+We recommend the examples listed below to better understand how to use the library for your own sketch code:
+
+* RFE_IoT_GetPeak example
+* RFE_IoT_SweepAndChangeConfig example
+
+The implementation structure and layout follows the same pattern all standard Arduino sketch propose: use standard functions `setup()` and `loop()`.
+
+As usually, inside `setup()` you would configure all Arduino startup details, such as in/out pin configuration. In addition to that, the function should configure and initialize RF Explorer 3G+ IoT shield communication. In the same context, the main loop function would implement all recurring code to capture data from the RF module, such as get the signal peak from a scan.
+
+Specifically for RF Explorer 3G+ IoT, using RFE_IoT_GetPeak example implemented in an Arduino DUE, the expected sketch structure is as follows:
+
+* **`setup()`**:
+ * Initialize hardware and UART communications
+ * Connect RF module MWSUB3G up to 115200bps
+ * The Serial Monitor (secondary UART3 using USB) configured at 57600bps
+ * Initial call to `requestConfig()` required to receive RF module MWSUB3G configuration
+
+* **`loop()`**:
+ * Continuously scan the frequency spectrum so signal peak can be detected
+ * For every received sweep, the Serial Monitor would display the power and frequency of the detected peak
+
+## Understanding the capture loop
+
+Probably the most important concept to understand, for a correct sketch implementation, is the way communication flows between the RF Explorer 3G+ IoT and the Arduino sketch. The RF Explorer 3G+ IoT is sending data to the Arduino UART in realtime, and therefore is important for the Arduino code to be up to the task to handle this massive information flow.
+
+There are two specific functions handling this capture loop implementation:
+
+* **`updateBuffer()`**: This function gets bytes captured by the Arduino UART and stores internally in a IoT library buffer. This is important to avoid Arduino UART overflow.
+* **`processReceivedString()`**: This function actively parse and process all IoT internally stored bytes and convert them into usable data and high level commands the library and the Arduino sketch can use.
+
+Both functions must be called regularly inside the Arduino sketch `loop()` function. That is the only way to guarantee all information being transmitted by the RF module is correctly captured and processed. If these functions are not called with required recurrence, or if there is too much latency between calls, the information being transmitted by the RF module may be partially or totally lost.
+
+### Correct implementation of the capture loop
+
+As described, every Arduino sketch using RF Explorer 3G+ IoT must call `updateBuffer()` and `processReceivedString()` regularly, see highlights 1 and 2 respectively in the image below.
+
+The return value from `processReceivedString()` should be used to externally process received information, as depicted in highlighted block 3. This sketch processing code must be effective and fast, to minimize latency which could delay capture loop calls in the next iteration.
+
+Any implemented error handling, data display, and data processing must be fast as shown in blocks 3 and 4.
+
+![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/arduino_loop_example_ok.png)
+
+### Incorrect implementation of the capture loop
+
+To make it more explicit how-not-to implement a capture loop, we can use the same example and simply add a delay to increase latency. In this new sample code, we introduce a `delay(1000)` to force Arduino to hold for 1 second before going back to the capture loop.
+
+![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/arduino_loop_example_wrong.png)
+
+With this long delay in place, the Arduino UART will overload and lose bytes. The end result are communication errors between Arduino sketch and RF module, one possible output may look like this:
+
+![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/arduino_loop_example_wrong_out.png)
+
+In this output example the Serial Monitor display a number of errors (Error 20) and did not complete any successful spectrum data capture. This is due to partial data lost in the UART. Note: more details on error codes in the specific library section.
+
+If your sketch run into errors like that listed before, the following suggestions may help to fix them easily.
+
+**Fixing capture loop errors**:
+* Use simpler, faster code in your `loop()` function
+* Call the two capture loop functions in more than one place
+* Select lower communication baudrate so the RF module sends data at lower rate
+* Improve functionality of your `loop()` implementation by reporting minimal results only when required
+* Use functions `setHold()` and `setRun()` to temporarily hold communication with RF module
+
+Note: If you need to measure run time of your code, consider using the [micros()](https://www.arduino.cc/en/Reference/Micros) function from Arduino libraries, it helps to understand where the highest latency areas may be.
+
+
+***
+## Class RFExplorer_3GP_IoT
+
+### Function `void changeBaudrate(uint32_t nbaudrate)`
+
+Change RF Explorer UART module communication baud rate. The change is immediate and it is lost after a reset.
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | void | - |
+| nbaudrate | uint32_t | new baudrate for asynchronous UART communication. Available baud rates are (bps) 2400, 4800, 9600, 19200, 38400, 57600. For Arduino DUE (and other ARM based boards) is possible to work up to 115200 |
+
+Example: 
+
+`changeBaudrate(115200)`

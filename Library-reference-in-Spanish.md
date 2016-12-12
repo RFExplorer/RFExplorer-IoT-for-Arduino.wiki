@@ -9,7 +9,7 @@ Para un uso sencillo y potente de los módulos RF Explorer IoT en Arduino, se ha
 Recomendamos el uso de los ejemplos para entender mejor el uso de la librería.
 
 * Ejemplo RFE_IoT_GetPeak
-* Ejemplo
+* Ejemplo RFE_IoT_SweepAndChangeConfig
 
 La estructura de funcionamiento sigue el mismo sistema que todos los sketch para Arduino: el uso de las funciones estándar `setup()` y `loop()`. 
 

@@ -54,7 +54,7 @@ Para aclarar más el concepto de bucle de captura, podemos utilizar la sencilla 
 
 Con este tipo de retrasos, la UART normalmente se desborda y algunos bytes se perderán, produciéndose errores de comunicación con el módulo RF y perdiéndose datos. Un ejemplo de salida en un código como el de arriba podría ser como sigue:
 
-
+![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/arduino_loop_example_wrong_output.png)
 
 ## Class RFExplorer_3GP_IoT
 

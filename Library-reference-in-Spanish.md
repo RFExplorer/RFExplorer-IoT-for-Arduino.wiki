@@ -1,6 +1,6 @@
 # Referencia de la librería RF Explorer IoT para Arduino
 
-Version: 1.0.1612.1
+Version: 1.0.1611.1
 
 ## Descripción
 

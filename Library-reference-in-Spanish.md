@@ -88,3 +88,136 @@ Ejemplo:
 
 `changeBaudrate(115200)`
 
+### Función `void changeNumberSteps(uint16_t nSteps)`
+
+Cambia el número de pasos en frecuencia para un procesamiento óptimo. A mayor número de pasos mayor RBW pero es necesario mayor tiempo de procesamiento y se necesita mayor RAM para almacenar todos los pasos.
+Recomendado para Arduino DUE - 512 puntos. Recomendado para Seeeduino - 240 puntos. Como nota aclaratoria, y para los usuarios que conocen y trabajan con la familia RF Explorer;  los dispositivos Handheld poseen un número de pasos fijo de 112.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno | void | - |
+| nSteps | uint16_t | Numero de puntos para determinar la resolución en frecuencia|
+
+Ejemplo: 
+
+`changeNumberSteps(240)`
+
+### Función `requestConfig()`
+
+Comando de petición de configuración en RF Explorer 3G+ IoT. Con este comando se recibe la configuración actual de la unidad.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno | void | - |
+
+### Función `void sendNewConfig(uint32_t nStartFreqKHZ, uint32_t nEndFreqKHZ)`
+
+Cambiar la configuración actual para RF Explorer 3G+ IoT. Se establece una frecuencia de inicio y otra de parada para el análisis de espectro. Los valores de potencia se ajustan a 0dBm y -120dBm. RF Explorer 3G+ IoT ignora estas unidades.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno | void | - |
+| nStartFreqKHZ| uint32_t| Valor de inicio del intervalo de frecuencia en kHz (inferior)|
+| nStartFreqKHZ| uint32_t| Valor último de las  frecuencias en kHz (más alto)|
+
+Ejemplo: 
+
+`sendNewConfig(118000, 120000)`
+
+### Función `void setHold()`
+
+Detiene el volcado de datos del analizador de espectro.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno | void | - |
+
+### Función `void setRun()`
+
+Inicia el dispositivo si se ha detenido previamente.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno | void | - |
+
+### Función `void sleep()`
+
+Apaga la unidad RF Explorer 3G+ IoT. Necesita un resetHardware() para reactivarse.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno | void | - |
+
+### Función `uint8_t updateBuffer()`
+
+Introduce los valores recibidos por el puerto serie en almacenándolo en un Buffer Circular. Función crítica: Actualizar este buffer circular periódicamente para evitar la pérdida de información.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno | uint8_t| Número de bytes leídos en el último uso |
+
+### Función `uint8_t processReceivedString()`
+
+Función que procesa los diferentes tipos de mensajes en RFExplorer que se almacenan en el Buffer Circular. Además gestiona el manejo de errores. Función crítica.
+Este método almacena información en la clase RFEConfiguration (última configuración del dispositivo) y en la clase RFESweepData (último conjunto de datos válidos). 
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |uint8_t |0 si es posible procesar. Ver [Manejo de errores](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference) en otro caso |
+
+### Función `uint8_t getLastMessage()`
+
+Devuelve el tipo de mensaje del último proceso realizado en processReceivedString(). Identifica por tanto el tipo de información recibida para actuar en cada caso.
+Los tipos válidos de mensajes son constantes como:
+_CONFIG_MESSAGE / _SWEEP_MESSAGE / _MODEL_MESSAGE / _UNKNOWN_MESSAGE/_ERROR_MESSAGE / _SERIALNUMBER_MESSAGE
+Puede ampliar información en el apartado Tipos de mensajes
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno | uint8_t | 0 si es éxito |
+
+### Función `boolean isValid()`
+
+Función que determina si la configuración y los datos del módulo tienen un formato correcto que permite al usuario realizar operaciones.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno | boolean | 0 si es correcto |
+
+### Función `uint8_t getPeak(uint32_t *pFreqKHZ, int16_t *pMaxDBM)`
+
+Obtiene el valor máximo de la amplitud de datos y la frecuencia correspondiente de acuerdo a la configuración del dispositivo.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |uint8_t | 0 si es éxito |
+| pFreqKHZ| uint32_t*| Puntero a la frecuencia de almacenamiento en KHz del valor máximo |
+| pMaxDBM| uint32_t*| Puntero al valor máximo de almacenamiento en dBm|
+
+### Función `RFEConfiguration* getConfiguration()`
+
+Acceso de lectura al objeto interno.
+Devuelve el sistema de objetos para usar métodos y propiedades de la clase RFE_Configuration.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno | RFEConfiguration*| Sistema de objetos para usar métodos y propiedades de la clase RFE_Configuration|
+
+### Función `RFESweepData* getSweepData()`
+
+Función que procesa los diferentes tipos de mensajes en RFExplorer que se almacenan en el Buffer Circular. Además gestiona el manejo de errores. Función crítica.
+Este método almacena información en la clase RFEConfiguration (última configuración del dispositivo) y en la clase RFESweepData (último conjunto de datos válidos). 
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno | RFESweepData*| Sistema de objetos para usar métodos y propiedades de la clase RFE_SweepData|
+
+### Función `HardwareSerial& getMonitorSerial()`
+
+Acceso al objeto interno de la clase HardwareSerial.
+Utilizado para realizar prints en el Serial Monitor de los distintos tipos de Serial que posee Arduino. En el caso del Due se encapsula el HardwareSerial. Para más información mirar la referencia https://www.arduino.cc/en/Reference/Serial 
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno | HardwareSerial&| Encapsula el objeto Serial|
+

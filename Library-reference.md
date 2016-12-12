@@ -18,6 +18,8 @@ As usually, inside `setup()` you would configure all Arduino startup details, su
 
 Specifically for RF Explorer 3G+ IoT, using RFE_IoT_GetPeak example implemented in an Arduino DUE, the expected sketch structure is as follows:
 
+![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/ArduinoSketchSequenceSmall.png)
+
 * **`setup()`**:
  * Initialize hardware and UART communications
  * Connect RF module MWSUB3G up to 115200bps

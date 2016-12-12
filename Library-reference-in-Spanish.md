@@ -38,6 +38,24 @@ Ambas funciones descritas arriba deben ser ejecutadas periódicamente en la func
 
 ### Implementación correcta del bucle de captura en un Sketch
 
+En cualquier sketch de Arduino se deben realizar llamadas continuas tanto a `updateBuffer()` (número 1 en la imagen siguiente) como a `processReceivedString()` (número 2 en la imagen), en ése orden.
+
+El resultado devuelto por `processReceivedString()` se puede utilizar para procesar externamente la información, como se muestra en el bloque 3 de la imagen. El código utilizado en el bucle debe ser rápido y sencillo, para evitar que se produzcan demoras que puedan ocasionar la pérdida de información transmitida por el módulo RF.
+
+La gestión de errores, presentación de información, etc debe ser rápida como se muestra en los bloques 3 y 4.
+
+![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/arduino_loop_example_ok.png)
+
+### Ejemplo de Implementación incorrecta
+
+Para aclarar más el concepto de bucle de captura, podemos utilizar la sencilla modificación mostrada en la imagen a continuación. En dicho ejemplo, se ha introducido un `delay(1000)` de forma que el bucle de captura tardará un segundo completo en volver a gestionar los bytes capturados por la UART.
+
+![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/arduino_loop_example_wrong.png)
+
+Con este tipo de retrasos, la UART normalmente se desborda y algunos bytes se perderán, produciéndose errores de comunicación con el módulo RF y perdiéndose datos. Un ejemplo de salida en un código como el de arriba podría ser como sigue:
+
+![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/arduino_loop_example_wrong_output.png)
+
 ## Class RFExplorer_3GP_IoT
 
 ### Función `void changeBaudrate(uint32_t nbaudrate)`

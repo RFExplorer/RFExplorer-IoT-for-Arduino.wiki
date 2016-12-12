@@ -15,6 +15,7 @@ Visit [Product Specification](http://j3.rf-explorer.com/60-rfe/specifications/18
 ## Library reference
 
 * [Library reference](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference)
+* [Frequently Asked Questions](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Frequently-Asked-Questions)
 * [Library reference (Spanish)](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish) 
 
 ## Examples

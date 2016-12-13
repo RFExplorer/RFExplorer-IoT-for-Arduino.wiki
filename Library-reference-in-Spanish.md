@@ -76,6 +76,10 @@ Para el tiempo de monitorización en su programa utilice la función micros() de
 ## Lista de contenidos de clases
 
 * [Class RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfexplorer_3gp_iot)
+* [Class RFEConfiguration](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfeconfiguration)
+* [Class RFESweepData](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfesweepdata)
+* [Manejo de Errores RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#manejo-de-errores-rfexplorer_3gp_iot)
+* [Tipos de Mensajes RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfexplorer_3gp_iot)
 
 ***
 ## Class RFExplorer_3GP_IoT
@@ -112,7 +116,7 @@ Ejemplo:
 ### Función `void changeNumberSteps(uint16_t nSteps)`
 
 Cambia el número de pasos en frecuencia para un procesamiento óptimo. A mayor número de pasos mayor RBW pero es necesario mayor tiempo de procesamiento y se necesita mayor RAM para almacenar todos los pasos.
-Recomendado para Arduino DUE - 512 puntos. Recomendado para Seeeduino - 240 puntos. Como nota aclaratoria, y para los usuarios que conocen y trabajan con la familia RF Explorer; [los dispositivo Handheld](http://j3.rf-explorer.com/40-rfe/article/59-rf-explorer-models)  poseen un número de pasos fijo de 112.
+Recomendado para Arduino DUE - 512 puntos. Recomendado para Seeeduino - 240 puntos. Como nota aclaratoria, y para los usuarios que conocen y trabajan con la familia RF Explorer; [los dispositivo Handheld](www.rf-explorer.com/models)  poseen un número de pasos fijo de 112.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
@@ -216,7 +220,13 @@ Obtiene el valor máximo de la amplitud de datos y la frecuencia correspondiente
 
 Ejemplo: 
 
-` if (g_objRF.getPeak(&nFreqPeakKHZ, &nPeakDBM) ==_RFE_SUCCESS) `
+>             if (g_objRF.getPeak(&nFreqPeakKHZ, &nPeakDBM) ==_RFE_SUCCESS)           
+>             {
+>                 g_objRF.getMonitorSerial().print(nFreqPeakKHZ);
+>                 g_objRF.getMonitorSerial().print(" KHz to ");
+>                 g_objRF.getMonitorSerial().print(nPeakDBM);
+>                 g_objRF.getMonitorSerial().println(" dBm"); 
+>             }
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
@@ -226,12 +236,21 @@ Ejemplo:
 
 ### Función `RFEConfiguration* getConfiguration()`
 
+Devuelve el objeto RFEConfiguration interno para uso de métodos y propiedades. 
+Este objeto contiene la última configuración del dispositivo. Debe consultarse RFExplorer_3GP_IoT::isValid() para asegurar la validez de los datos antes de intentar usarlos.
 Acceso de lectura al objeto interno.
-Devuelve el sistema de objetos para usar métodos y propiedades de la clase RFEConfiguration.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
-| Retorno | RFEConfiguration*| Sistema de objetos para usar métodos y propiedades de la clase RFEConfiguration|
+| Retorno | RFEConfiguration*| Puntero al objeto de la clase RFEConfiguration|
+
+Ejemplo: 
+
+> if ((g_objRF.getLastMessage() == _CONFIG_MESSAGE)) 
+> {
+>             g_objRF.getMonitorSerial().print("StartKHz: "); 
+>             g_objRF.getMonitorSerial().println(g_objRF.getConfiguration()->getStartKHZ());
+> }
 
 ### Función `RFESweepData* getSweepData()`
 
@@ -241,6 +260,14 @@ Este objeto contiene el último sweep capturado, pero debe consultarse RFExplore
 | Parámetro | Tipo | Descripción |
 |---|---|---|
 | Retorno | RFESweepData*| Puntero al objeto de la clase RFESweepData |
+
+Ejemplo: 
+
+> if((g_objRF.getLastMessage() == _SWEEP_MESSAGE) && g_objRF.isValid()) 
+> {
+>             g_objRF.getMonitorSerial().print("StartKHz: "); 
+>             g_objRF.getMonitorSerial().println(g_objRF.getSweepData()->getStartKHZ());
+> }
 
 ### Función `getMonitorSerial()`
 
@@ -256,10 +283,181 @@ Para más información mirar la referencia https://www.arduino.cc/en/Reference/S
 
 Ejemplo: 
 
-` g_objRF.getMonitorSerial().print(nFreqPeakKHZ); `
-
-` g_objRF.getMonitorSerial().print(" KHz to "); `
+> int nFreqPeakKHZ = 2462000
+> g_objRF.getMonitorSerial().print(nFreqPeakKHZ);
+> g_objRF.getMonitorSerial().print(" KHz");
  
+***
+## Class RFEConfiguration
+
+### Función `uint32_t getStartKHZ()`
+
+Obtiene el valor inicial de la frecuencia correspondiente al último sweep de datos.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |uint32_t | Frecuencia inicial en KHz |
+
+### Función `uint32_t getEndKHZ()`
+
+Obtiene el valor final de la frecuencia correspondiente al último sweep de datos.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |uint32_t | Frecuencia final en KHz |
+
+### Función `uint32_t getStepHZ()`
+
+Obtiene el valor en KHz correspondiente al tamaño del paso del último sweep de datos.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |uint32_t | Frecuencia en KHz del paso en frecuencia |
+
+### Función `uint16_t getFreqSpectrumSteps()`
+
+Obtiene el número total de pasos del último sweep de datos.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |uint16_t | Número total de pasos |
+
+### Función `eMode getModeRFE()`
+
+Obtiene el modo de funcionamiento del dispositivo.
+SPECTRUM_ANALYZER:0, RF_GENERATOR:1, WIFI_ANALYZER:2, UNKNOWN:255 .
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |eMode | Modo de funcionamiento |
+
+### Función `uint32_t getMinFreqKHZ()`
+
+Obtiene el valor mínimo en KHz que soporta el circuito de RF.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |uint32_t | Valor mínimo de frecuencia en KHz del dispositivo|
+
+### Función `uint32_t getMaxFreqKHZ()`
+
+Obtiene el valor máximo en KHz que soporta el circuito de RF.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |uint32_t | Valor máxima de frecuencia en KHz del dispositivo|
+
+### Función `uint32_t getRBWKHZ()`
+
+Obtiene el valor de Resolution Bandwith que está actualmente seleccionada.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |uint32_t | Frecuencia en KHz del paso en frecuencia |
+
+### Función `uint32_t getMaxSpanKHZ()`
+
+Obtiene el valor de Resolution Bandwith que está actualmente seleccionada.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |uint32_t | Frecuencia en KHz del paso en frecuencia |
+
+### Función `uint16_t getOffset_dB()`
+
+Obtiene el valor de Resolution Bandwith que está actualmente seleccionada.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |uint32_t | Frecuencia en KHz del paso en frecuencia |
+
+### Función `eCalculator getCalculatorRFE()`
+
+Obtiene el modo usado en procesar resultados 0=NORMAL, 1=MAX, 2=AVG, 3=OVERWRITE, 4=MAX_HOLD
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |eCalculator  | Modo usado para procesar|
+
+### Función `eModel getMainBoardModel()`
+
+Obtiene el número total de pasos del último sweep de datos.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |uint16_t | Número total de pasos |
+
+### Función `char* getRFExplorerFirmware()()`
+
+Obtiene el número total de pasos del último sweep de datos.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |uint16_t | Número total de pasos |
+
+
+### Función `char* getRFExplorerSerialNumber()`
+
+Obtiene el número total de pasos del último sweep de datos.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |uint16_t | Número total de pasos |
+
+
+***
+## Class RFESweepData
+
+### Función `int16_t getAmplitudeDBM(uint16_t nStep)`
+
+Devuelve el valor en amplitud en dBm dado un determinado paso. 
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |int16_t | Frecuencia inicial en KHz |
+| nStep|int16_t | Número de paso|
+
+### Función `uint16_t_t getPeakStep()`
+
+Devuelve el step del mayor valor de amplitud encontrado. 
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |uint16_t | Número de paso donde se haya el mayor valor en amplitud|
+
+### Función `uint32_t getStartFrequencyKHZ()`
+
+Obtiene el valor inicial de la frecuencia correspondiente al último sweep de datos.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |uint32_t | Frecuencia inicial en KHz |
+
+### Función `uint32_t getEndFrequencyKHZ()`
+
+Obtiene el valor final de la frecuencia correspondiente al último sweep de datos.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |uint32_t | Frecuencia final en KHz |
+
+### Función `uint32_t getStepFrequencyHZ()`
+
+Obtiene el valor en KHz correspondiente al tamaño del paso del último sweep de datos.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |uint32_t | Frecuencia en KHz del paso en frecuencia |
+
+### Función `uint16_t getTotalSteps()`
+
+Obtiene el número total de pasos del último sweep de datos.
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |uint16_t | Número total de pasos |
+
+***
 ## Tipos de Mensajes RFExplorer_3GP_IoT
 
 | Número de Mensaje | Código de mensaje | Explicación|
@@ -270,6 +468,7 @@ Ejemplo:
 | 4	| _UNKNOWN_MESSAGE		| Mensaje no procesado y desconocido
 | 5	| _ERROR_MESSAGE 		| Error. Mirar sección [Manejo de errores](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#manejo-de-errores-rfexplorer_3gp_iot)| 6	| _SERIALNUMBER_MESSAGE | Serial Number RFExplorer 3G+ IoT
 
+***
 ## Manejo de Errores RFExplorer_3GP_IoT
 
 | Número de Mensaje | Código de mensaje | Explicación|

@@ -25,7 +25,7 @@ As depicted below, the output on the Serial Monitor includes the following infor
 * Repeat this reconfiguration scheme till reaches to 2,700 Mhz and then start at 15MHz which is the lowest supported frequency.
 * etc
 
-![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/Example2Result.png
+![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/Example2Result.png)
 
 ## Detailed source code description
 

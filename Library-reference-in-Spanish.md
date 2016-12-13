@@ -7,9 +7,9 @@ Versiones:
 
 ## Descripción
 
-Para un uso sencillo y potente de los módulos RF Explorer IoT en Arduino, se ha creado una librería nativa organizada en clases y funciones. El uso en Arduino es intuitivo y sencillo.
+La librería RF Explorer IoT para Arduino ha sido creada para un uso sencillo y potente de los módulos RF Explorer IoT en el ecosistema de Arduino. Es una librería nativa organizada en clases y funciones totalmente documentada. El uso en Arduino es intuitivo y sencillo.
 
-Recomendamos el uso de los siguientes ejemplos para entender mejor el uso de la librería.
+Recomendamos los siguientes ejemplos para entender mejor el uso de la librería.
 
 * [Ejemplo RFE_IoT_GetPeak](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example)
 * [Ejemplo RFE_IoT_SweepAndChangeConfig](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_SweepAndChangeConfig-example)
@@ -20,7 +20,10 @@ Tradicionalmente, en `setup()` se realiza la configuración del Arduino, por eje
 
 Para el caso específico de la librería RF Explorer 3G+ IoT y usando como base el ejemplo [RFE_IoT_GetPeak](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example) en un Arduino DUE, la estructura del sketch es la siguiente:
 
+
+
 ![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/ArduinoSketchSequenceSmall.png)
+
 
 * **`setup()`**:
  * Inicializa el Hardware y las comunicaciones UART
@@ -218,21 +221,21 @@ Función que determina si la configuración y los datos del módulo tienen un fo
 
 Obtiene el valor máximo de la amplitud de datos y la frecuencia correspondiente de acuerdo a la configuración del dispositivo.
 
-Ejemplo: 
-
->             if (g_objRF.getPeak(&nFreqPeakKHZ, &nPeakDBM) ==_RFE_SUCCESS)           
->             {
->                 g_objRF.getMonitorSerial().print(nFreqPeakKHZ);
->                 g_objRF.getMonitorSerial().print(" KHz to ");
->                 g_objRF.getMonitorSerial().print(nPeakDBM);
->                 g_objRF.getMonitorSerial().println(" dBm"); 
->             }
-
 | Parámetro | Tipo | Descripción |
 |---|---|---|
 | Retorno |uint8_t | 0 si es éxito |
 | pFreqKHZ| uint32_t*| Puntero a la frecuencia de almacenamiento en KHz del valor máximo |
 | pMaxDBM| uint32_t*| Puntero al valor máximo de almacenamiento en dBm|
+
+Ejemplo: 
+
+>            if (g_objRF.getPeak(&nFreqPeakKHZ, &nPeakDBM) ==_RFE_SUCCESS)           
+>            {
+>                g_objRF.getMonitorSerial().print(nFreqPeakKHZ);
+>                g_objRF.getMonitorSerial().print(" KHz to ");
+>                g_objRF.getMonitorSerial().print(nPeakDBM);
+>                g_objRF.getMonitorSerial().println(" dBm"); 
+>            }
 
 ### Función `RFEConfiguration* getConfiguration()`
 
@@ -246,11 +249,11 @@ Acceso de lectura al objeto interno.
 
 Ejemplo: 
 
-> if ((g_objRF.getLastMessage() == _CONFIG_MESSAGE)) 
-> {
->             g_objRF.getMonitorSerial().print("StartKHz: "); 
->             g_objRF.getMonitorSerial().println(g_objRF.getConfiguration()->getStartKHZ());
-> }
+>            if ((g_objRF.getLastMessage() == _CONFIG_MESSAGE)) 
+>            {
+>                g_objRF.getMonitorSerial().print("StartKHz: "); 
+>                g_objRF.getMonitorSerial().println(g_objRF.getConfiguration()->getStartKHZ());
+>            }
 
 ### Función `RFESweepData* getSweepData()`
 
@@ -263,11 +266,11 @@ Este objeto contiene el último sweep capturado, pero debe consultarse RFExplore
 
 Ejemplo: 
 
-> if((g_objRF.getLastMessage() == _SWEEP_MESSAGE) && g_objRF.isValid()) 
-> {
->             g_objRF.getMonitorSerial().print("StartKHz: "); 
->             g_objRF.getMonitorSerial().println(g_objRF.getSweepData()->getStartKHZ());
-> }
+>            if((g_objRF.getLastMessage() == _SWEEP_MESSAGE) && g_objRF.isValid()) 
+>            {
+>                g_objRF.getMonitorSerial().print("StartKHz: "); 
+>                g_objRF.getMonitorSerial().println(g_objRF.getSweepData()->getStartKHZ());
+>            }
 
 ### Función `getMonitorSerial()`
 
@@ -283,16 +286,16 @@ Para más información mirar la referencia https://www.arduino.cc/en/Reference/S
 
 Ejemplo: 
 
-> int nFreqPeakKHZ = 2462000
-> g_objRF.getMonitorSerial().print(nFreqPeakKHZ);
-> g_objRF.getMonitorSerial().print(" KHz");
+>            int nFreqPeakKHZ = 2462000
+>            g_objRF.getMonitorSerial().print(nFreqPeakKHZ);
+>            g_objRF.getMonitorSerial().print(" KHz");
  
 ***
 ## Class RFEConfiguration
 
 ### Función `uint32_t getStartKHZ()`
 
-Obtiene el valor inicial de la frecuencia correspondiente al último sweep de datos.
+Obtiene el valor inicial de frecuencia de la última configuración recibida.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
@@ -300,7 +303,7 @@ Obtiene el valor inicial de la frecuencia correspondiente al último sweep de da
 
 ### Función `uint32_t getEndKHZ()`
 
-Obtiene el valor final de la frecuencia correspondiente al último sweep de datos.
+Obtiene el valor final de la frecuencia de la última configuración recibida.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
@@ -308,7 +311,7 @@ Obtiene el valor final de la frecuencia correspondiente al último sweep de dato
 
 ### Función `uint32_t getStepHZ()`
 
-Obtiene el valor en KHz correspondiente al tamaño del paso del último sweep de datos.
+Obtiene el valor en KHz correspondiente al tamaño del paso de la última configuración recibida.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
@@ -316,7 +319,7 @@ Obtiene el valor en KHz correspondiente al tamaño del paso del último sweep de
 
 ### Función `uint16_t getFreqSpectrumSteps()`
 
-Obtiene el número total de pasos del último sweep de datos.
+Obtiene el número total de pasos de la última configuración recibida.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
@@ -345,7 +348,7 @@ Obtiene el valor máximo en KHz que soporta el circuito de RF.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
-| Retorno |uint32_t | Valor máxima de frecuencia en KHz del dispositivo|
+| Retorno |uint32_t | Valor máximo de frecuencia en KHz del dispositivo|
 
 ### Función `uint32_t getRBWKHZ()`
 
@@ -353,11 +356,11 @@ Obtiene el valor de Resolution Bandwith que está actualmente seleccionada.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
-| Retorno |uint32_t | Frecuencia en KHz del paso en frecuencia |
+| Retorno |uint32_t | Frecuencia en KHz del RBW|
 
 ### Función `uint32_t getMaxSpanKHZ()`
 
-Obtiene el valor de Resolution Bandwith que está actualmente seleccionada.
+Obtiene el valor máximo de Span para el circuito de RF.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
@@ -365,11 +368,11 @@ Obtiene el valor de Resolution Bandwith que está actualmente seleccionada.
 
 ### Función `uint16_t getOffset_dB()`
 
-Obtiene el valor de Resolution Bandwith que está actualmente seleccionada.
+Obtiene el valor de offset seleccionado en la unidad.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
-| Retorno |uint32_t | Frecuencia en KHz del paso en frecuencia |
+| Retorno |uint16_t | Valor de offset en dB|
 
 ### Función `eCalculator getCalculatorRFE()`
 
@@ -381,29 +384,27 @@ Obtiene el modo usado en procesar resultados 0=NORMAL, 1=MAX, 2=AVG, 3=OVERWRITE
 
 ### Función `eModel getMainBoardModel()`
 
-Obtiene el número total de pasos del último sweep de datos.
+Obtiene el  valor codificado para los dispositivos RF Explorer. Estos son 433M:0, 868M:1, 915M:2, WSUB1G:3, 2.4G:4, WSUB3G:5
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
-| Retorno |uint16_t | Número total de pasos |
+| Retorno |eModel | Modelo RF Explorer|
 
-### Función `char* getRFExplorerFirmware()()`
+### Función `char* getRFExplorerFirmware()`
 
-Obtiene el número total de pasos del último sweep de datos.
+Obtiene el valor del firmware utilizado por la placa 3G+.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
-| Retorno |uint16_t | Número total de pasos |
-
+| Retorno |uint16_t | Puntero al primer elemento de la cadena de caracteres que indica el número de versión  |
 
 ### Función `char* getRFExplorerSerialNumber()`
 
-Obtiene el número total de pasos del último sweep de datos.
+Obtiene el número de identificación del dispositivo RF Explorer.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
-| Retorno |uint16_t | Número total de pasos |
-
+| Retorno |char* | Puntero al primer elemento de la cadena de caracteres que forma el Serial Number |
 
 ***
 ## Class RFESweepData

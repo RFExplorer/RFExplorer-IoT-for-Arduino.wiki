@@ -5,12 +5,13 @@ Versions:
 
 ## Description
 
-To allow an easy as well as powerful use of RF Explorer 3G+ IoT modules, we developed a native Arduino library organized in classes and functions. Using the Arduino library is intuitive and straightforward.
+RF Explorer Library for Arduino allow an easy as well as powerful use of RF Explorer 3G+ IoT modules. We developed a native Arduino library organized in classes and functions. Using the Arduino library is intuitive and straightforward.
 
 We recommend the examples listed below to better understand how to use the library for your own sketch code:
 
-* RFE_IoT_GetPeak example
-* RFE_IoT_SweepAndChangeConfig example
+* [RFE_IoT_GetPeak example](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example)
+* [RFE_IoT_SweepAndChangeConfig example](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_SweepAndChangeConfig-example)
+
 
 The implementation structure and layout follows the same pattern all standard Arduino sketch propose: use standard functions `setup()` and `loop()`.
 
@@ -74,9 +75,32 @@ If your sketch run into errors like that listed before, the following suggestion
 
 Note: If you need to measure run time of your code, consider using the [micros()](https://www.arduino.cc/en/Reference/Micros) function from Arduino libraries, it helps to understand where the highest latency areas may be.
 
+***
+## Table of contents
+
+* [Class RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfexplorer_3gp_iot)
+* [Class RFEConfiguration](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfeconfiguration)
+* [Class RFESweepData](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfesweepdata)
+* [Error Handling RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#manejo-de-errores-rfexplorer_3gp_iot)
+* [Messages of RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfexplorer_3gp_iot
 
 ***
 ## Class RFExplorer_3GP_IoT
+
+### Function `void init()`
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | void | - |
+
+### Function `void resetHardware()`
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | void | - |
+
 
 ### Function `void changeBaudrate(uint32_t nbaudrate)`
 
@@ -88,5 +112,236 @@ Change RF Explorer UART module communication baud rate. The change is immediate 
 | nbaudrate | uint32_t | new baudrate for asynchronous UART communication. Available baud rates are (bps) 2400, 4800, 9600, 19200, 38400, 57600. For Arduino DUE (and other ARM based boards) is possible to work up to 115200 |
 
 Example: 
+```C++
+        changeBaudrate(115200);
+```
+### Function `void changeNumberSteps(uint16_t nSteps)`
 
-`changeBaudrate(115200)`
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | void | - |
+| nSteps | uint16_t | Number of steps for resolution|
+
+Example: 
+```C++
+        changeNumberSteps(512);
+```
+
+### Function `void requestConfig()`
+
+Request RF Explorer command to receive Current_Config from RFExplorer 3G+ IoT
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | void | - |
+
+### Function `void sendNewConfig(uint32_t nStartFreqKHZ, uint32_t nEndFreqKHZ)`
+
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | void | - |
+| nStartFreqKHZ| uint32_t| Value of frequency span start in kHz (lower))|
+| nStartFreqKHZ| uint32_t| Value of frequency span end in kHz (higher)|
+
+Example: 
+```C++
+        sendNewConfig(1180000, 1200000);
+```
+### Function `void setHold()`
+
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | void | - |
+
+### Function `void setRun()`
+
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | void | - |
+
+### Function `void sleep()`
+
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | void | - |
+
+### Function `uint8_t updateBuffer()`
+
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | uint8_t| Number of bytes reading|
+
+### Function `uint8_t processReceivedString()`
+
+Also [error handling ](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#manejo-de-errores-rfexplorer_3gp_iot). 
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return |uint8_t |0 if it is sucess. Look at [Error Handling ](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#manejo-de-errores-rfexplorer_3gp_iot) in other case|
+
+### Function `uint8_t getLastMessage()`
+
+For more information [Messages](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#tipos-de-mensajes-rfexplorer_3gp_iot)
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | uint8_t | 0 if sucess |
+
+### Function `boolean isValid()`
+
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | boolean | 0 si es correcto |
+
+### Function `uint8_t getPeak(uint32_t *pFreqKHZ, int16_t *pMaxDBM)`
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return |uint8_t | 0 si es éxito |
+| pFreqKHZ| uint32_t*| Pointer to  frequency in KHz of maximum value|
+| pMaxDBM| uint32_t*| Pointer to max value in dBm|
+
+Example: 
+```C++
+        if (g_objRF.getPeak(&nFreqPeakKHZ, &nPeakDBM) ==_RFE_SUCCESS)           
+        {
+            g_objRF.getMonitorSerial().print(nFreqPeakKHZ);
+            g_objRF.getMonitorSerial().print(" KHz to ");
+            g_objRF.getMonitorSerial().print(nPeakDBM);
+            g_objRF.getMonitorSerial().println(" dBm"); 
+        }
+```
+
+### Function `RFEConfiguration* getConfiguration()`
+
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | RFEConfiguration*| Pointer to object class RFEConfiguration|
+
+Example: 
+```C++
+        if ((g_objRF.getLastMessage() == _CONFIG_MESSAGE)) 
+        {
+            g_objRF.getMonitorSerial().print("StartKHz: "); 
+            g_objRF.getMonitorSerial().println(g_objRF.getConfiguration()->getStartKHZ());
+        }
+```
+
+### Function `RFESweepData* getSweepData()`
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | RFESweepData*| Pointer to object class RFESweepData |
+
+Example: 
+
+```C++
+        if((g_objRF.getLastMessage() == _SWEEP_MESSAGE) && g_objRF.isValid()) 
+        {
+            g_objRF.getMonitorSerial().print("StartKHz: "); 
+            g_objRF.getMonitorSerial().println(g_objRF.getSweepData()->getStartKHZ());
+        }
+```
+
+### Function `getMonitorSerial()`
+
+
+For more information look at: https://www.arduino.cc/en/Reference/Serial 
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | HardwareSerial&| Encapsulate object Serial3 if it´s Arduino Due|
+| Return | SoftwareSerial&| Encapsulate object Software Serial if it´s Arduino Small Factor|
+
+Example: 
+
+```C++
+            int nFreqPeakKHZ = 2462000;
+            g_objRF.getMonitorSerial().print(nFreqPeakKHZ);
+            g_objRF.getMonitorSerial().print(" KHz");
+```
+ 
+***
+## Class RFEConfiguration
+
+### Function `uint32_t getStartKHZ()`
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | uint32_t| Initial frequency in KHz|
+
+
+### Function `uint32_t getEndKHZ()`
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | uint32_t| Stop frequency in KHz|
+
+
+### Function `uint32_t getStepHZ()`
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | uint32_t| Step frequency in Hz|
+
+
+### Function `uint16_t getFreqSpectrumSteps()`
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | uint16_t| Number of total steps|
+
+
+### Function `eMode getModeRFE()`
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | eMode| Mode |
+
+
+### Function `uint32_t getMinFreqKHZ()`
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | uint32_t| Min frequency in KHz|
+
+
+### Function `uint32_t getMaxSpanKHZ()`
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | uint32_t| Initial frequency in KHz|
+
+
+### Function `uint16_t getOffset_dB()`
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | uint16_t | Offset value in dB|
+

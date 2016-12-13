@@ -17,7 +17,7 @@ The implementation structure and layout follows the same pattern all standard Ar
 
 As usually, inside `setup()` you would configure all Arduino startup details, such as in/out pin configuration. In addition to that, the function should configure and initialize RF Explorer 3G+ IoT shield communication. In the same context, the main loop function would implement all recurring code to capture data from the RF module, such as get the signal peak from a scan.
 
-Specifically for RF Explorer 3G+ IoT, using RFE_IoT_GetPeak example implemented in an Arduino DUE, the expected sketch structure is as follows:
+Specifically for RF Explorer 3G+ IoT, using [RFE_IoT_GetPeak example](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example) implemented in an Arduino DUE, the expected sketch structure is as follows:
 
 ![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/ArduinoSketchSequenceSmall.png)
 
@@ -82,7 +82,7 @@ Note: If you need to measure run time of your code, consider using the [micros()
 * [Class RFEConfiguration](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfeconfiguration)
 * [Class RFESweepData](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfesweepdata)
 * [Error Handling RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#manejo-de-errores-rfexplorer_3gp_iot)
-* [Messages of RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfexplorer_3gp_iot
+* [Messages of RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfexplorer_3gp_iot)
 
 ***
 ## Class RFExplorer_3GP_IoT
@@ -344,4 +344,118 @@ Example:
 | Parameter | Type | Description |
 |---|---|---|
 | Return | uint16_t | Offset value in dB|
+
+### Function `eCalculator getCalculatorRFE()`
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | eCalculator | Process Mode. Possible values: 0=NORMAL, 1=MAX, 2=AVG, 3=OVERWRITE, 4=MAX_HOLD|
+
+
+### Function `eModel getMainBoardModel()`
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | eModel | Model |
+
+
+### Function `char* getRFExplorerFirmware()`
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | char* | Pointer to first element in string that contains number of firmware version|
+
+
+### Function `char* getRFExplorerSerialNumber()`
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return | char* | Pointer to first element in string that form Serial Number|
+
+***
+## Class RFESweepData
+
+### Function `uint32_t getFrequencyKHZ(uint16_t nStep)`
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return |uint32_t Frequency in KHz |
+| nStep|int16_t | Number of Step|
+
+### Function `int16_t getAmplitudeDBM(uint16_t nStep)`
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return |int16_t | Amplitud en dBm |
+| nStep|int16_t | Number of Step|
+
+### Function `uint16_t_t getPeakStep()`
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return |uint16_t | Number of Step for max value of amplitude|
+
+### Function `uint32_t getStartFrequencyKHZ()`
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return |uint32_t | Initial Frequency in KHz |
+
+### Function `uint32_t getEndFrequencyKHZ()`
+
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return |uint32_t | Stop Frequency in KHz  |
+
+### Function `uint32_t getStepFrequencyHZ()`
+
+
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return |uint32_t | Frequency in Hz of step |
+
+### Function `uint16_t getTotalSteps()`
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return |uint16_t | Number of steps|
+
+***
+## Messages RFExplorer_3GP_IoT
+
+| Número de Mensaje | Código de mensaje | Explicación|
+|---|---|---|
+| 1 | _CONFIG_MESSAGE		| Message RFEConfiguration
+| 2 | _SWEEP_MESSAGE		| Message RFESweepData
+| 3 | _MODEL_MESSAGE		| Model of RFExplorer
+| 4 | _UNKNOWN_MESSAGE		| Message not processed and unknown
+| 5 | _ERROR_MESSAGE 		| Error. Look at section [error handling](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#manejo-de-errores-rfexplorer_3gp_iot)
+| 6 | _SERIALNUMBER_MESSAGE     | Serial Number RFExplorer 3G+ IoT
+
+***
+## Error Handling RFExplorer_3GP_IoT
+
+| Número de Mensaje | Código de mensaje | Explicación|
+|---|---|---|
+| 0  |	_RFE_SUCCESS                     |    	Process correct.
+| 1  |	_RFE_ERROR                       |    	General Error. Not used.
+| 3  |	_RFE_ERROR_UNEXPECTED_CHARACTER  |    	Character received is not correct. The full message is discarded..
+| 4  |	_RFE_ERROR_UNEXPECTED_SIZE       |	Message size is not suitable.
+| 5  |	_RFE_ERROR_STRING_OVERFLOW       |    	The memory storage is saturated. It is a fatal error.
+| 10 |	_RFE_ERROR_CONFIG                |    	RFEConfiguration is incorrect.
+| 11 |	_RFE_ERROR_SWEEP_BAD_CONFIG      |    	RFESweepData is incorrect because RFEConfiguration previous is incorrect. Method processReceivedString() previous returns _RFE_ERROR_CONFIG and RFESweepData are discarded.  
+| 12 |	_RFE_ERROR_DEVICE_INCORRECT      |    	Device is not a  RF Explorer 3G+ IoT para Arduino.
+| 20 |	_RFE_IGNORE                      |    	It is not an error. It is information processor. It has not received enough characters to process a complete message.
+| 21 |	_RFE_NOT_MESSAGE                 |    	Message process is unknown for library.
+
 

@@ -7,7 +7,7 @@ Versiones:
 
 ## Descripción
 
-La librería RF Explorer IoT para Arduino ha sido creada para utilizar toda la potencia de los módulos RF Explorer IoT en el ecosistema de Arduino. Es una librería nativa, totalmente documentada, organizada en clases y funciones. El uso en Arduino es intuitivo y sencillo.
+La librería RF Explorer IoT para Arduino ha sido creada para utilizar toda la potencia de los módulos RF Explorer IoT en el ecosistema de Arduino. Es una librería nativa, totalmente documentada y, organizada en clases y funciones. El uso en Arduino es intuitivo y sencillo.
 
 Recomendamos los siguientes ejemplos para entender mejor el uso de la librería.
 
@@ -128,7 +128,7 @@ Recomendado para Arduino DUE - 512 puntos. Recomendado para Seeeduino - 240 punt
 
 Ejemplo: 
 
-`changeNumberSteps(240)`
+`changeNumberSteps(512)`
 
 ### Función `void requestConfig()`
 
@@ -150,7 +150,7 @@ Cambiar la configuración actual para RF Explorer 3G+ IoT. Se establece una frec
 
 Ejemplo: 
 
-`sendNewConfig(118000, 120000)`
+`sendNewConfig(1180000, 1200000)`
 
 ### Función `void setHold()`
 
@@ -188,7 +188,7 @@ Función crítica: Actualizar este buffer circular periódicamente para evitar l
 
 ### Función `uint8_t processReceivedString()`
 
-Función que procesa los diferentes [Tipos de Mensajes](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#tipos-de-mensajes-rfexplorer_3gp_iot) en RFExplorer que se almacenan en el Buffer Circular. Además gestiona el [Manejo de errores](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#manejo-de-errores-rfexplorer_3gp_iot). 
+Función que procesa los diferentes [tipos de Mensajes](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#tipos-de-mensajes-rfexplorer_3gp_iot) en RFExplorer que se almacenan en el Buffer Circular. Además gestiona el [manejo de errores](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#manejo-de-errores-rfexplorer_3gp_iot). 
 
 Función crítica. Este método almacena información en la clase RFEConfiguration (última configuración del dispositivo) y en la clase RFESweepData (último conjunto de datos válidos). 
 
@@ -211,7 +211,7 @@ Puede ampliar información en el apartado [Tipos de Mensajes](https://github.com
 
 ### Función `boolean isValid()`
 
-Función que determina si la configuración y los datos del módulo tienen un formato correcto que permite al usuario realizar operaciones.
+Función que determina si la configuración y los datos recibidos del 3G+ tienen un formato correcto que permite al usuario realizar operaciones.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
@@ -228,32 +228,33 @@ Obtiene el valor máximo de la amplitud de datos y la frecuencia correspondiente
 | pMaxDBM| uint32_t*| Puntero al valor máximo de almacenamiento en dBm|
 
 Ejemplo: 
-
->            if (g_objRF.getPeak(&nFreqPeakKHZ, &nPeakDBM) ==_RFE_SUCCESS)           
->            {
->                g_objRF.getMonitorSerial().print(nFreqPeakKHZ);
->                g_objRF.getMonitorSerial().print(" KHz to ");
->                g_objRF.getMonitorSerial().print(nPeakDBM);
->                g_objRF.getMonitorSerial().println(" dBm"); 
->            }
+```C++
+            if (g_objRF.getPeak(&nFreqPeakKHZ, &nPeakDBM) ==_RFE_SUCCESS)           
+            {
+                g_objRF.getMonitorSerial().print(nFreqPeakKHZ);
+                g_objRF.getMonitorSerial().print(" KHz to ");
+                g_objRF.getMonitorSerial().print(nPeakDBM);
+                g_objRF.getMonitorSerial().println(" dBm"); 
+            }
+```
 
 ### Función `RFEConfiguration* getConfiguration()`
 
 Devuelve el objeto RFEConfiguration interno para uso de métodos y propiedades. 
 Este objeto contiene la última configuración del dispositivo. Debe consultarse RFExplorer_3GP_IoT::isValid() para asegurar la validez de los datos antes de intentar usarlos.
-Acceso de lectura al objeto interno.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
 | Retorno | RFEConfiguration*| Puntero al objeto de la clase RFEConfiguration|
 
 Ejemplo: 
-
->            if ((g_objRF.getLastMessage() == _CONFIG_MESSAGE)) 
->            {
->                g_objRF.getMonitorSerial().print("StartKHz: "); 
->                g_objRF.getMonitorSerial().println(g_objRF.getConfiguration()->getStartKHZ());
->            }
+```C++
+            if ((g_objRF.getLastMessage() == _CONFIG_MESSAGE)) 
+            {
+                g_objRF.getMonitorSerial().print("StartKHz: "); 
+                g_objRF.getMonitorSerial().println(g_objRF.getConfiguration()->getStartKHZ());
+            }
+```
 
 ### Función `RFESweepData* getSweepData()`
 
@@ -266,11 +267,13 @@ Este objeto contiene el último sweep capturado, pero debe consultarse RFExplore
 
 Ejemplo: 
 
->            if((g_objRF.getLastMessage() == _SWEEP_MESSAGE) && g_objRF.isValid()) 
->            {
->                g_objRF.getMonitorSerial().print("StartKHz: "); 
->                g_objRF.getMonitorSerial().println(g_objRF.getSweepData()->getStartKHZ());
->            }
+```C++
+            if((g_objRF.getLastMessage() == _SWEEP_MESSAGE) && g_objRF.isValid()) 
+            {
+                g_objRF.getMonitorSerial().print("StartKHz: "); 
+                g_objRF.getMonitorSerial().println(g_objRF.getSweepData()->getStartKHZ());
+            }
+```
 
 ### Función `getMonitorSerial()`
 
@@ -286,9 +289,11 @@ Para más información mirar la referencia https://www.arduino.cc/en/Reference/S
 
 Ejemplo: 
 
->            int nFreqPeakKHZ = 2462000
->            g_objRF.getMonitorSerial().print(nFreqPeakKHZ);
->            g_objRF.getMonitorSerial().print(" KHz");
+```C++
+            int nFreqPeakKHZ = 2462000
+            g_objRF.getMonitorSerial().print(nFreqPeakKHZ);
+            g_objRF.getMonitorSerial().print(" KHz");
+```
  
 ***
 ## Class RFEConfiguration

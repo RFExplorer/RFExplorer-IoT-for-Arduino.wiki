@@ -73,6 +73,11 @@ Nota:
 Para el tiempo de monitorización en su programa utilice la función micros() de la referencia de lenguaje Arduino. https://www.arduino.cc/en/Reference/Micros  Esta función devuelve el número de microsegundos desde que la placa Arduino empezó a ejecutar el programa, por tanto puede ser utilizada para diagnosticar tiempos de ejecución. 
 
 ***
+## Lista de contenidos de clases
+
+* [Class RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfexplorer_3gp_iot)
+
+***
 ## Class RFExplorer_3GP_IoT
 
 ### Función `void init()`
@@ -230,12 +235,12 @@ Devuelve el sistema de objetos para usar métodos y propiedades de la clase RFEC
 
 ### Función `RFESweepData* getSweepData()`
 
-Acceso de lectura al objeto interno.
-Devuelve el sistema de objetos para usar métodos y propiedades de la clase RFESweepData.
+Devuelve el objeto RFESweepData interno para uso de métodos y propiedades. 
+Este objeto contiene el último sweep capturado, pero debe consultarse RFExplorer_3GP_IoT::isValid() para asegurar la validez de los datos antes de intentar usarlos.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
-| Retorno | RFESweepData*| Sistema de objetos para usar métodos y propiedades de la clase RFESweepData|
+| Retorno | RFESweepData*| Puntero al objeto de la clase RFESweepData |
 
 ### Función `getMonitorSerial()`
 

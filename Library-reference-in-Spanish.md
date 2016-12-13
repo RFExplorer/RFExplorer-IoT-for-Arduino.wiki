@@ -113,8 +113,9 @@ Cambia la velocidad de comunicación de RF Explorer con la UART principal. El ca
 | nbaudrate | uint32_t | Nueva velocidad (bps) para la comunicación asíncrona con la UART. Las velocidades de transmisión disponibles para Arduinos de 8 bit (como Seeeduino) son: 2400, 4800, 9600, 19200, 38400, 57600. Para Arduino DUE (u otros modelos basados en ARM) es posible alcanzar una velocidad de 115200 |
 
 Ejemplo: 
-
-`changeBaudrate(115200)`
+```C++
+        changeBaudrate(115200);
+```
 
 ### Función `void changeNumberSteps(uint16_t nSteps)`
 
@@ -127,8 +128,9 @@ Recomendado para Arduino DUE - 512 puntos. Recomendado para Seeeduino - 240 punt
 | nSteps | uint16_t | Numero de puntos para determinar la resolución en frecuencia|
 
 Ejemplo: 
-
-`changeNumberSteps(512)`
+```C++
+        changeNumberSteps(512);
+```
 
 ### Función `void requestConfig()`
 
@@ -149,9 +151,9 @@ Cambiar la configuración actual para RF Explorer 3G+ IoT. Se establece una frec
 | nStartFreqKHZ| uint32_t| Último valor del intervalo de frecuencia en kHz (más alto)|
 
 Ejemplo: 
-
-`sendNewConfig(1180000, 1200000)`
-
+```C++
+        sendNewConfig(1180000, 1200000);
+```
 ### Función `void setHold()`
 
 Detiene el volcado de datos del analizador de espectro.
@@ -229,13 +231,13 @@ Obtiene el valor máximo de la amplitud de datos y la frecuencia correspondiente
 
 Ejemplo: 
 ```C++
-            if (g_objRF.getPeak(&nFreqPeakKHZ, &nPeakDBM) ==_RFE_SUCCESS)           
-            {
-                g_objRF.getMonitorSerial().print(nFreqPeakKHZ);
-                g_objRF.getMonitorSerial().print(" KHz to ");
-                g_objRF.getMonitorSerial().print(nPeakDBM);
-                g_objRF.getMonitorSerial().println(" dBm"); 
-            }
+        if (g_objRF.getPeak(&nFreqPeakKHZ, &nPeakDBM) ==_RFE_SUCCESS)           
+        {
+            g_objRF.getMonitorSerial().print(nFreqPeakKHZ);
+            g_objRF.getMonitorSerial().print(" KHz to ");
+            g_objRF.getMonitorSerial().print(nPeakDBM);
+            g_objRF.getMonitorSerial().println(" dBm"); 
+        }
 ```
 
 ### Función `RFEConfiguration* getConfiguration()`
@@ -249,11 +251,11 @@ Este objeto contiene la última configuración del dispositivo. Debe consultarse
 
 Ejemplo: 
 ```C++
-            if ((g_objRF.getLastMessage() == _CONFIG_MESSAGE)) 
-            {
-                g_objRF.getMonitorSerial().print("StartKHz: "); 
-                g_objRF.getMonitorSerial().println(g_objRF.getConfiguration()->getStartKHZ());
-            }
+        if ((g_objRF.getLastMessage() == _CONFIG_MESSAGE)) 
+        {
+            g_objRF.getMonitorSerial().print("StartKHz: "); 
+            g_objRF.getMonitorSerial().println(g_objRF.getConfiguration()->getStartKHZ());
+        }
 ```
 
 ### Función `RFESweepData* getSweepData()`
@@ -268,11 +270,11 @@ Este objeto contiene el último sweep capturado, pero debe consultarse RFExplore
 Ejemplo: 
 
 ```C++
-            if((g_objRF.getLastMessage() == _SWEEP_MESSAGE) && g_objRF.isValid()) 
-            {
-                g_objRF.getMonitorSerial().print("StartKHz: "); 
-                g_objRF.getMonitorSerial().println(g_objRF.getSweepData()->getStartKHZ());
-            }
+        if((g_objRF.getLastMessage() == _SWEEP_MESSAGE) && g_objRF.isValid()) 
+        {
+            g_objRF.getMonitorSerial().print("StartKHz: "); 
+            g_objRF.getMonitorSerial().println(g_objRF.getSweepData()->getStartKHZ());
+        }
 ```
 
 ### Función `getMonitorSerial()`
@@ -290,7 +292,7 @@ Para más información mirar la referencia https://www.arduino.cc/en/Reference/S
 Ejemplo: 
 
 ```C++
-            int nFreqPeakKHZ = 2462000
+            int nFreqPeakKHZ = 2462000;
             g_objRF.getMonitorSerial().print(nFreqPeakKHZ);
             g_objRF.getMonitorSerial().print(" KHz");
 ```
@@ -481,23 +483,23 @@ Obtiene el número total de pasos del último sweep de datos.
 |---|---|---|
 | 1 | _CONFIG_MESSAGE		| Mensaje RFEConfiguration
 | 2 | _SWEEP_MESSAGE		| Mensaje RFESweepData
-| 3	| _MODEL_MESSAGE		| Modelo de RFExplorer
-| 4	| _UNKNOWN_MESSAGE		| Mensaje no procesado y desconocido
-| 5	| _ERROR_MESSAGE 		| Error. Mirar sección [Manejo de errores](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#manejo-de-errores-rfexplorer_3gp_iot)| 6	| _SERIALNUMBER_MESSAGE | Serial Number RFExplorer 3G+ IoT
+| 3 | _MODEL_MESSAGE		| Modelo de RFExplorer
+| 4 | _UNKNOWN_MESSAGE		| Mensaje no procesado y desconocido
+| 5 | _ERROR_MESSAGE 		| Error. Mirar sección [manejo de errores](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#manejo-de-errores-rfexplorer_3gp_iot)| 6	| _SERIALNUMBER_MESSAGE | Serial Number RFExplorer 3G+ IoT
 
 ***
 ## Manejo de Errores RFExplorer_3GP_IoT
 
 | Número de Mensaje | Código de mensaje | Explicación|
 |---|---|---|
-| 0  |	_RFE_SUCCESS                     |    	Procesamiento correcto
-| 1  |	_RFE_ERROR                       |    	Error General. No usado
-| 3  |	_RFE_ERROR_UNEXPECTED_CHARACTER  |    	El carácter recibido no es correcto.  El mensaje es descartado
-| 4  |	_RFE_ERROR_UNEXPECTED_SIZE       |	El tamaño del mensaje no es adecuado
-| 5  |	_RFE_ERROR_STRING_OVERFLOW       |    	El almacenamiento de memoria está saturado. Es un error crítico
+| 0  |	_RFE_SUCCESS                     |    	Procesamiento correcto.
+| 1  |	_RFE_ERROR                       |    	Error General. No usado.
+| 3  |	_RFE_ERROR_UNEXPECTED_CHARACTER  |    	El carácter recibido no es correcto.  El mensaje es descartado.
+| 4  |	_RFE_ERROR_UNEXPECTED_SIZE       |	El tamaño del mensaje no es adecuado.
+| 5  |	_RFE_ERROR_STRING_OVERFLOW       |    	El almacenamiento de memoria está saturado. Es un error crítico.
 | 10 |	_RFE_ERROR_CONFIG                |    	RFEConfiguration es incorrecto.
-| 11 |	_RFE_ERROR_SWEEP_BAD_CONFIG      |    	RFESweepData es incorrecto porque el RFEConfiguration previo es incorrecto. El método previo processReceivedString() devuelve _RFE_ERROR_CONFIG y RFESweepData es totalmente descartado  
-| 12 |	_RFE_ERROR_DEVICE_INCORRECT      |    	El dispositivo no es un RF Explorer 3G+ IoT para Arduino
-| 20 |	_RFE_IGNORE                      |    	No es un error Es información de procesamiento. Significa que no se han recibido suficientes bytes para finalizar un procesamiento.
-| 21 |	_RFE_NOT_MESSAGE                 |    	El mensaje que se intenta procesar no es reconocido por la librería
+| 11 |	_RFE_ERROR_SWEEP_BAD_CONFIG      |    	RFESweepData es incorrecto porque el RFEConfiguration previo es incorrecto. El método previo processReceivedString() devuelve _RFE_ERROR_CONFIG y RFESweepData es totalmente descartado.  
+| 12 |	_RFE_ERROR_DEVICE_INCORRECT      |    	El dispositivo no es un RF Explorer 3G+ IoT para Arduino.
+| 20 |	_RFE_IGNORE                      |    	No es un error, es información de procesamiento. Significa que no se han recibido suficientes bytes para finalizar el tratamiento de un mensaje.
+| 21 |	_RFE_NOT_MESSAGE                 |    	El mensaje que se intenta procesar no es reconocido por la librería.
 

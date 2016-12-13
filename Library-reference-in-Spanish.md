@@ -7,7 +7,7 @@ Versiones:
 
 ## Descripción
 
-La librería RF Explorer IoT para Arduino ha sido creada para un uso sencillo y potente de los módulos RF Explorer IoT en el ecosistema de Arduino. Es una librería nativa organizada en clases y funciones totalmente documentada. El uso en Arduino es intuitivo y sencillo.
+La librería RF Explorer IoT para Arduino ha sido creada para utilizar toda la potencia de los módulos RF Explorer IoT en el ecosistema de Arduino. Es una librería nativa, totalmente documentada, organizada en clases y funciones. El uso en Arduino es intuitivo y sencillo.
 
 Recomendamos los siguientes ejemplos para entender mejor el uso de la librería.
 
@@ -311,11 +311,11 @@ Obtiene el valor final de la frecuencia de la última configuración recibida.
 
 ### Función `uint32_t getStepHZ()`
 
-Obtiene el valor en KHz correspondiente al tamaño del paso de la última configuración recibida.
+Obtiene la frecuencia correspondiente al tamaño del paso de la última configuración recibida.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
-| Retorno |uint32_t | Frecuencia en KHz del paso en frecuencia |
+| Retorno |uint32_t | Frecuencia en Hz del paso en frecuencia |
 
 ### Función `uint16_t getFreqSpectrumSteps()`
 
@@ -327,16 +327,15 @@ Obtiene el número total de pasos de la última configuración recibida.
 
 ### Función `eMode getModeRFE()`
 
-Obtiene el modo de funcionamiento del dispositivo.
-SPECTRUM_ANALYZER:0, RF_GENERATOR:1, WIFI_ANALYZER:2, UNKNOWN:255 .
+Obtiene el modo de funcionamiento del dispositivo. 
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
-| Retorno |eMode | Modo de funcionamiento |
+| Retorno |eMode | Modo de funcionamiento. Valores posibles del enumerado: SPECTRUM_ANALYZER:0, RF_GENERATOR:1, WIFI_ANALYZER:2, UNKNOWN:255 |
 
 ### Función `uint32_t getMinFreqKHZ()`
 
-Obtiene el valor mínimo en KHz que soporta el circuito de RF.
+Obtiene el valor mínimo de frecuencia que soporta el dispositivo 3G+ IoT.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
@@ -344,7 +343,7 @@ Obtiene el valor mínimo en KHz que soporta el circuito de RF.
 
 ### Función `uint32_t getMaxFreqKHZ()`
 
-Obtiene el valor máximo en KHz que soporta el circuito de RF.
+Obtiene el valor máximo de frecuencia que soporta el dispositivo 3G+ IoT.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
@@ -360,7 +359,7 @@ Obtiene el valor de Resolution Bandwith que está actualmente seleccionada.
 
 ### Función `uint32_t getMaxSpanKHZ()`
 
-Obtiene el valor máximo de Span para el circuito de RF.
+Obtiene el valor máximo de Span para el dispositivo 3G+ IoT.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
@@ -376,19 +375,22 @@ Obtiene el valor de offset seleccionado en la unidad.
 
 ### Función `eCalculator getCalculatorRFE()`
 
-Obtiene el modo usado en procesar resultados 0=NORMAL, 1=MAX, 2=AVG, 3=OVERWRITE, 4=MAX_HOLD
+Obtiene el modo usado en procesar resultados.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
-| Retorno |eCalculator  | Modo usado para procesar|
+| Retorno |eCalculator  | Modo usado para procesar. Valores posibles: 0=NORMAL, 1=MAX, 2=AVG, 3=OVERWRITE, 4=MAX_HOLD|
 
 ### Función `eModel getMainBoardModel()`
 
-Obtiene el  valor codificado para los dispositivos RF Explorer. Estos son 433M:0, 868M:1, 915M:2, WSUB1G:3, 2.4G:4, WSUB3G:5
+Obtiene el  valor codificado para los dispositivos RF Explorer. 
+
+El valor devuelto por el 3G+ IoT será 5 correspondiente al módulo MWSUB3G 
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
-| Retorno |eModel | Modelo RF Explorer|
+| Retorno |eModel | Modelo RF Explorer. Valores establecidos: 433M:0, 868M:1, 915M:2, WSUB1G:3, 2.4G:4, WSUB3G:5
+|
 
 ### Función `char* getRFExplorerFirmware()`
 
@@ -409,13 +411,22 @@ Obtiene el número de identificación del dispositivo RF Explorer.
 ***
 ## Class RFESweepData
 
+### Función `uint32_t getFrequencyKHZ(uint16_t nStep)`
+
+Devuelve el valor en en frecuencia dado un determinado paso. 
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| Retorno |uint32_t | Frecuencia inicial en KHz |
+| nStep|int16_t | Número de paso|
+
 ### Función `int16_t getAmplitudeDBM(uint16_t nStep)`
 
 Devuelve el valor en amplitud en dBm dado un determinado paso. 
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
-| Retorno |int16_t | Frecuencia inicial en KHz |
+| Retorno |int16_t | Amplitud en dBm |
 | nStep|int16_t | Número de paso|
 
 ### Función `uint16_t_t getPeakStep()`
@@ -444,11 +455,11 @@ Obtiene el valor final de la frecuencia correspondiente al último sweep de dato
 
 ### Función `uint32_t getStepFrequencyHZ()`
 
-Obtiene el valor en KHz correspondiente al tamaño del paso del último sweep de datos.
+Obtiene la frecuencia correspondiente al tamaño del paso del último sweep de datos.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
-| Retorno |uint32_t | Frecuencia en KHz del paso en frecuencia |
+| Retorno |uint32_t | Frecuencia en Hz del paso en frecuencia |
 
 ### Función `uint16_t getTotalSteps()`
 

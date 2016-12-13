@@ -424,7 +424,7 @@ Devuelve el valor en en frecuencia dado un determinado paso.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
-| Retorno |uint32_t | Frecuencia inicial en KHz |
+| Retorno |uint32_t | Frecuencia en KHz |
 | nStep|int16_t | Número de paso|
 
 ### Función `int16_t getAmplitudeDBM(uint16_t nStep)`
@@ -485,7 +485,8 @@ Obtiene el número total de pasos del último sweep de datos.
 | 2 | _SWEEP_MESSAGE		| Mensaje RFESweepData
 | 3 | _MODEL_MESSAGE		| Modelo de RFExplorer
 | 4 | _UNKNOWN_MESSAGE		| Mensaje no procesado y desconocido
-| 5 | _ERROR_MESSAGE 		| Error. Mirar sección [manejo de errores](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#manejo-de-errores-rfexplorer_3gp_iot)| 6	| _SERIALNUMBER_MESSAGE | Serial Number RFExplorer 3G+ IoT
+| 5 | _ERROR_MESSAGE 		| Error. Mirar sección [manejo de errores](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#manejo-de-errores-rfexplorer_3gp_iot)
+| 6 | _SERIALNUMBER_MESSAGE     | Serial Number RFExplorer 3G+ IoT
 
 ***
 ## Manejo de Errores RFExplorer_3GP_IoT

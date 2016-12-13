@@ -85,7 +85,8 @@ Inicializa los elementos necesarios (comunicación, variables miembro...) en el 
 
 ### Función `void resetHardware()`
 
-Coloca el pin de Reset de RFExplorer 3G+ IoT a nivel bajo durante un tiempo determinado. Se recomiendan 5 segundos. Provoca un reinicio hardware en el módulo del 3G+
+Coloca el pin de Reset de RFExplorer 3G+ IoT a nivel bajo durante un tiempo determinado. Se recomiendan 5 segundos. Provoca un reinicio hardware en el módulo del 3G+.
+
 | Parámetro | Tipo | Descripción |
 |---|---|---|
 | Retorno | void | - |
@@ -166,6 +167,7 @@ Apaga la unidad RF Explorer 3G+ IoT. Necesita un resetHardware() para reactivars
 ### Función `uint8_t updateBuffer()`
 
 Introduce los valores recibidos por el puerto serie almacenándolos en un Buffer Circular. 
+
 Función crítica: Actualizar este buffer circular periódicamente para evitar la pérdida de información.
 
 | Parámetro | Tipo | Descripción |
@@ -175,6 +177,7 @@ Función crítica: Actualizar este buffer circular periódicamente para evitar l
 ### Función `uint8_t processReceivedString()`
 
 Función que procesa los diferentes [Tipos de Mensajes](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#tipos-de-mensajes-rfexplorer_3gp_iot) en RFExplorer que se almacenan en el Buffer Circular. Además gestiona el [Manejo de errores](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#manejo-de-errores-rfexplorer_3gp_iot). 
+
 Función crítica. Este método almacena información en la clase RFEConfiguration (última configuración del dispositivo) y en la clase RFESweepData (último conjunto de datos válidos). 
 
 | Parámetro | Tipo | Descripción |
@@ -184,8 +187,10 @@ Función crítica. Este método almacena información en la clase RFEConfigurati
 ### Función `uint8_t getLastMessage()`
 
 Devuelve el tipo de mensaje del último proceso realizado en processReceivedString(). Identifica por tanto el tipo de información recibida para actuar en cada caso.
+
 Los tipos válidos de mensajes son constantes como:
 _CONFIG_MESSAGE / _SWEEP_MESSAGE / _MODEL_MESSAGE / _UNKNOWN_MESSAGE/_ERROR_MESSAGE / _SERIALNUMBER_MESSAGE
+
 Puede ampliar información en el apartado [Tipos de Mensajes](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#tipos-de-mensajes-rfexplorer_3gp_iot)
 
 | Parámetro | Tipo | Descripción |
@@ -235,7 +240,9 @@ Devuelve el sistema de objetos para usar métodos y propiedades de la clase RFES
 ### Función `getMonitorSerial()`
 
 Acceso al objeto interno.
-Utilizado para realizar prints en el Serial Monitor de los distintos tipos de Serial que posee Arduino. En el caso del Due se encapsula el HardwareSerial. Para más información mirar la referencia https://www.arduino.cc/en/Reference/Serial 
+Utilizado para realizar prints en el Serial Monitor de los distintos tipos de Serial que posee Arduino. En el caso del Arduino Due se encapsula HardwareSerial y en el caso de Seeeduino se encapsula SoftwareSerial. 
+
+Para más información mirar la referencia https://www.arduino.cc/en/Reference/Serial 
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
@@ -245,10 +252,10 @@ Utilizado para realizar prints en el Serial Monitor de los distintos tipos de Se
 Ejemplo: 
 
 ` g_objRF.getMonitorSerial().print(nFreqPeakKHZ); `
+
 ` g_objRF.getMonitorSerial().print(" KHz to "); `
  
 ## Tipos de Mensajes RFExplorer_3GP_IoT
-
 
 | Número de Mensaje | Código de mensaje | Explicación|
 |---|---|---|
@@ -259,7 +266,6 @@ Ejemplo:
 | 5	| _ERROR_MESSAGE 		| Error. Mirar sección [Manejo de errores](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#manejo-de-errores-rfexplorer_3gp_iot)| 6	| _SERIALNUMBER_MESSAGE | Serial Number RFExplorer 3G+ IoT
 
 ## Manejo de Errores RFExplorer_3GP_IoT
-
 
 | Número de Mensaje | Código de mensaje | Explicación|
 |---|---|---|
@@ -273,7 +279,4 @@ Ejemplo:
 | 12 |	_RFE_ERROR_DEVICE_INCORRECT      |    	El dispositivo no es un RF Explorer 3G+ IoT para Arduino
 | 20 |	_RFE_IGNORE                      |    	No es un error Es información de procesamiento. Significa que no se han recibido suficientes bytes para finalizar un procesamiento.
 | 21 |	_RFE_NOT_MESSAGE                 |    	El mensaje que se intenta procesar no es reconocido por la librería
-
-
-
 

@@ -81,7 +81,7 @@ Note: If you need to measure run time of your code, consider using the [micros()
 * [Class RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfexplorer_3gp_iot)
 * [Class RFEConfiguration](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfeconfiguration)
 * [Class RFESweepData](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfesweepdata)
-* [Error Handling RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#manejo-de-errores-rfexplorer_3gp_iot)
+* [Error Handling of RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#manejo-de-errores-rfexplorer_3gp_iot)
 * [Messages of RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfexplorer_3gp_iot)
 
 ***
@@ -197,7 +197,7 @@ For more information [Messages](https://github.com/RFExplorer/RFExplorer-IoT-for
 
 | Parameter | Type | Description |
 |---|---|---|
-| Return | uint8_t | 0 if sucess |
+| Return | uint8_t | 0 if it is sucess |
 
 ### Function `boolean isValid()`
 
@@ -205,14 +205,14 @@ For more information [Messages](https://github.com/RFExplorer/RFExplorer-IoT-for
 
 | Parameter | Type | Description |
 |---|---|---|
-| Return | boolean | 0 si es correcto |
+| Return | boolean | 0 if it is sucess |
 
 ### Function `uint8_t getPeak(uint32_t *pFreqKHZ, int16_t *pMaxDBM)`
 
 
 | Parameter | Type | Description |
 |---|---|---|
-| Return |uint8_t | 0 si es éxito |
+| Return |uint8_t | 0 if it is sucess |
 | pFreqKHZ| uint32_t*| Pointer to  frequency in KHz of maximum value|
 | pMaxDBM| uint32_t*| Pointer to max value in dBm|
 
@@ -433,7 +433,7 @@ Example:
 ***
 ## Messages RFExplorer_3GP_IoT
 
-| Número de Mensaje | Código de mensaje | Explicación|
+| Number Message | Code Message | Explanation|
 |---|---|---|
 | 1 | _CONFIG_MESSAGE		| Message RFEConfiguration
 | 2 | _SWEEP_MESSAGE		| Message RFESweepData
@@ -445,7 +445,7 @@ Example:
 ***
 ## Error Handling RFExplorer_3GP_IoT
 
-| Número de Mensaje | Código de mensaje | Explicación|
+| Number Error | Error Code | Function|
 |---|---|---|
 | 0  |	_RFE_SUCCESS                     |    	Process correct.
 | 1  |	_RFE_ERROR                       |    	General Error. Not used.

@@ -62,7 +62,8 @@ With this long delay in place, the Arduino UART will overload and lose bytes. Th
 
 ![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/arduino_loop_example_wrong_out.png)
 
-In this output example the Serial Monitor display a number of errors (Error 20) and did not complete any successful spectrum data capture. This is due to partial data lost in the UART. Note: more details on error codes in the specific library section.
+In this output example the Serial Monitor display a number of errors (Error 20) and did not complete any successful spectrum data capture. This is due to partial data lost in the UART. Note: more details on [error codes section](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#error-handling-rfexplorer_3gp_iot). 
+
 
 If your sketch run into errors like that listed before, the following suggestions may help to fix them easily.
 
@@ -89,7 +90,7 @@ Note: If you need to measure run time of your code, consider using the [micros()
 
 ### Function `void init()`
 
-Initialize necessary elements in RF Explorer.
+Initialize necessary elements (communication, member variables...) en el RF Explorer 3G+ IoT.
 Call this function one time at the beginning.
 
 | Parameter | Type | Description |
@@ -98,7 +99,7 @@ Call this function one time at the beginning.
 
 ### Function `void resetHardware()`
 
-Hardware restart to RF Explorer RFExplorer 3G+ IoT. It place Reset pin at low level for a certain time.
+Hardware restart to RF Explorer RFExplorer 3G+ IoT. 5 seconds recommended. It places Reset pin at low level for a certain time.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -112,7 +113,7 @@ Change RF Explorer UART module communication baud rate. The change is immediate 
 | Parameter | Type | Description |
 |---|---|---|
 | Return | void | - |
-| nbaudrate | uint32_t | new baudrate for asynchronous UART communication. Available baud rates are (bps) 2400, 4800, 9600, 19200, 38400, 57600. For Arduino DUE (and other ARM based boards) is possible to work up to 115200 |
+| nbaudrate | uint32_t | new baudrate for asynchronous UART communication. Available baud rates are (bps) 2400, 4800, 9600, 19200, 38400, 57600. For Arduino Due (and other ARM based boards) is possible to work up to 115200 |
 
 Example: 
 ```C++
@@ -120,6 +121,7 @@ Example:
 ```
 ### Function `void changeNumberSteps(uint16_t nSteps)`
 
+Change the number of steps in frequency for optimum processing. The greater number of steps, the greater the RBW, but the longer processing time is required and more RAM is required to store all the steps. Recommended for Arduino DUE - 512 points. Recommended for Seeeduino - 240 points. As a clarifying note, and for users who know and work with the RF Explorer family; [Handheld devices ](www.rf-explorer.com/models)  have a fixed number of steps of 112.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -133,7 +135,7 @@ Example:
 
 ### Function `void requestConfig()`
 
-Request RF Explorer command to receive current configuration from RFExplorer 3G+ IoT
+Request RF Explorer command of configuration from RFExplorer 3G+ IoT. This command receives the current configuration of the unit.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -141,7 +143,8 @@ Request RF Explorer command to receive current configuration from RFExplorer 3G+
 
 ### Function `void sendNewConfig(uint32_t nStartFreqKHZ, uint32_t nEndFreqKHZ)`
 
-
+Change the current settings for RF Explorer 3G + IoT. A start and stop frequency are set for spectrum analysis. It will change current configuration for RF.
+Internal Top and Bottom are set to 0dBm and -120dBm. RF Explorer 3G + IoT ignores these unit.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -179,7 +182,9 @@ Shutdown RF Explorer unit.
 
 ### Function `uint8_t updateBuffer()`
 
+Enter the values received by the serial port stored in a Circular Buffer.
 
+Critical function: Update this circular buffer periodically to avoid loss of information.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -187,14 +192,18 @@ Shutdown RF Explorer unit.
 
 ### Function `uint8_t processReceivedString()`
 
-Also [error handling ](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#error-handling-rfexplorer_3gp_iot). 
+Function that processes the different [types of Messages](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#messages-rfexplorer_3gp_iot) in RFExplorer that are stored in the Circular Buffer. It also manages [error handling. ](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#error-handling-rfexplorer_3gp_iot). 
 
+Critical function. This method stores information in the RFEConfiguration class (last device configuration) and in the RFESweepData class (last set of valid data).
 
 | Parameter | Type | Description |
 |---|---|---|
 | Return |uint8_t |0 if it is sucess. Look at [Error Handling ](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#error-handling-rfexplorer_3gp_iot) in other case|
 
 ### Function `uint8_t getLastMessage()`
+
+Returns the message type of the last process performed in processReceivedString (). It therefore identifies the type of information received to act in each case.
+Valid types of messages are constants such as: _CONFIG_MESSAGE / _SWEEP_MESSAGE / _MODEL_MESSAGE / _UNKNOWN_MESSAGE / _ERROR_MESSAGE / _SERIALNUMBER_MESSAGE
 
 For more information [Messages](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#messages-rfexplorer_3gp_iot)
 
@@ -204,7 +213,7 @@ For more information [Messages](https://github.com/RFExplorer/RFExplorer-IoT-for
 
 ### Function `boolean isValid()`
 
-
+A function that determines whether the configuration and data received from the 3G + have a correct format that allows the user to perform operations.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -212,6 +221,7 @@ For more information [Messages](https://github.com/RFExplorer/RFExplorer-IoT-for
 
 ### Function `uint8_t getPeak(uint32_t *pFreqKHZ, int16_t *pMaxDBM)`
 
+It obtains the maximum value of the data amplitude and the corresponding frequency according to the configuration of the device.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -232,7 +242,7 @@ Example:
 
 ### Function `RFEConfiguration* getConfiguration()`
 
-
+Returns the internal object for use of methods and properties from class RFEConfiguration . This object contains the last device configuration. RFExplorer_3GP_IoT :: isValid () must be consulted to ensure the validity of the data before attempting to use them.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -249,6 +259,7 @@ Example:
 
 ### Function `RFESweepData* getSweepData()`
 
+Returns the internal object for use of methods and properties from class RFESweepData. This object contains the last sweep captured. RFExplorer_3GP_IoT :: isValid () must be consulted to ensure the validity of the data before attempting to use them.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -266,6 +277,7 @@ Example:
 
 ### Function `getMonitorSerial()`
 
+Access to the internal object. Used to do prints in the Serial Monitor of the different types of Serial that Arduino owns. In the case of Arduino Due is encapsulated HardwareSerial and in the case of Seeeduino is encapsulated SoftwareSerial.
 
 For more information look at: https://www.arduino.cc/en/Reference/Serial 
 
@@ -279,7 +291,7 @@ Example:
 ```C++
             int nFreqPeakKHZ = 2462000;
             g_objRF.getMonitorSerial().print(nFreqPeakKHZ);
-            g_objRF.getMonitorSerial().print(" KHz");
+            g_objRF.getMonitorSerial().println(" KHz");
 ```
  
 ***

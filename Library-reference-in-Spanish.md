@@ -294,7 +294,7 @@ Ejemplo:
 ```C++
             int nFreqPeakKHZ = 2462000;
             g_objRF.getMonitorSerial().print(nFreqPeakKHZ);
-            g_objRF.getMonitorSerial().print(" KHz");
+            g_objRF.getMonitorSerial().println(" KHz");
 ```
  
 ***

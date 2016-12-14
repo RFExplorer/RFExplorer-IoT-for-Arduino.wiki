@@ -73,7 +73,7 @@ En esta imagen del Serial Monitor podemos ver que, tras los caracteres de inicio
 * Detener temporalmente la comunicación con el módulo RF usando funciones `setHold()` y `setRun()`
 
 Nota:
-Para el tiempo de monitorización en su programa utilice la función micros() de la referencia de lenguaje Arduino. https://www.arduino.cc/en/Reference/Micros  Esta función devuelve el número de microsegundos desde que la placa Arduino empezó a ejecutar el programa, por tanto puede ser utilizada para diagnosticar tiempos de ejecución. 
+Para el tiempo de monitorización en su programa utilice la función [micros()](https://www.arduino.cc/en/Reference/Micros) de la referencia de lenguaje Arduino. Esta función devuelve el número de microsegundos desde que la placa Arduino empezó a ejecutar el programa, por tanto puede ser utilizada para diagnosticar tiempos de ejecución. 
 
 ***
 ## Lista de contenidos de clases
@@ -81,8 +81,8 @@ Para el tiempo de monitorización en su programa utilice la función micros() de
 * [Class RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfexplorer_3gp_iot)
 * [Class RFEConfiguration](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfeconfiguration)
 * [Class RFESweepData](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfesweepdata)
+* [Tipos de Mensajes RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#tipos-de-mensajes-rfexplorer_3gp_iot)
 * [Manejo de Errores RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#manejo-de-errores-rfexplorer_3gp_iot)
-* [Tipos de Mensajes RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfexplorer_3gp_iot)
 
 ***
 ## Class RFExplorer_3GP_IoT
@@ -420,7 +420,7 @@ Obtiene el número de identificación del dispositivo RF Explorer.
 
 ### Función `uint32_t getFrequencyKHZ(uint16_t nStep)`
 
-Devuelve el valor en en frecuencia dado un determinado paso. 
+Devuelve la frecuencia correspondiente a un determinado paso del RFESWeepData. 
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
@@ -429,7 +429,7 @@ Devuelve el valor en en frecuencia dado un determinado paso.
 
 ### Función `int16_t getAmplitudeDBM(uint16_t nStep)`
 
-Devuelve el valor en amplitud en dBm dado un determinado paso. 
+Devuelve la amplitud correspondiente a un determinado paso del RFESWeepData. 
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
@@ -491,7 +491,7 @@ Obtiene el número total de pasos del último sweep de datos.
 ***
 ## Manejo de Errores RFExplorer_3GP_IoT
 
-| Número de Mensaje | Código de mensaje | Explicación|
+| Número de Error | Código de Error  | Función |
 |---|---|---|
 | 0  |	_RFE_SUCCESS                     |    	Procesamiento correcto.
 | 1  |	_RFE_ERROR                       |    	Error General. No usado.

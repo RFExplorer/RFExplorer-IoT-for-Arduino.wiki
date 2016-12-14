@@ -1,14 +1,10 @@
 # Ejemplo RFE_IoT_SweepAndChangeConfig
 
-Este es un ejemplo más complejo usando RF Explorer 3G+ IoT, basado en[ejemplo RFE_IoT_GetPeak](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example-in-Spanish).
+Este es un ejemplo más complejo usando RF Explorer 3G+ IoT, basado en [ejemplo RFE_IoT_GetPeak](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example-in-Spanish).
 
-La principal limitación de RFE_IoT_GetPeak es la selección del rango de frecuencia, utilizado por defecto y no seleccionado en realidad por el boceto de Arduino.
+La principal limitación del ejemplo RFE_IoT_GetPeak es la selección de un rango de frecuencia. En ese ejemplo se utiliza la configuración por defecto y no es modificado por le sketch de Arduino.
 
 ## ¿Qué es lo que hace?
-
-Inicializa el módulo de RF, luego solicita los detalles de configuración y comprueba el valor de señal de pico en Amplitud y Frecuencia dentro del rango del analizador por defecto.
-
-## ¿Cómo ejecutarlo?
 
 Este sketch  configura varios rangos de análisis en  frecuencia. Diferente frecuencias de inicio y parada de exploración, mostrando iterativamente el resultado de señal pico capturado en cada uno de ellos.
 
@@ -16,14 +12,18 @@ Utilizará la configuración por defecto del analizador. Tras ello incrementará
 
 Comienza en la gama de frecuencia más baja posible de 15MHz y, usando un span de 10MHz, hará algunos barridos configurables, después incrementará a la ranura siguiente (15 + 10 = 25MHz) que comienza otra vez hasta que consigue hasta la frecuencia apoyada máxima de 2700MHz
 
+## ¿Cómo ejecutarlo?
+
+Cargue el ejemplo RFE_IoT_SweepAndChangeConfig en el Arduino Due y vea los resultados en el Serial Monitor del entorno de Arduino.
+
 ## Resultados esperados
 
 Como se muestra a continuación, la salida en el Serial Monitor incluye la siguiente información:
 
 * Encabezado y versión de la librería IoT
 * Un print _New Config_ que indica cuando el módulo envía la configuración actual
-* Un par de detalles de impresión sobre el rango del analizador de frecuencia. Muestra la frecuencia de inicio y parada según lo definido por los ajustes predeterminados actuales en el módulo RF. Por simplicidad, este ejemplo no cambia la configuración predeterminada establecida como 1,180 - 1,220 GHz.
-* Una gama reconfigurada que reutiliza la misma frecuencia de inicio predeterminada, pero limitada a 10Mhz span para que la exploración sea ahora 1.190 - 1.200MHz.
+* Un par de detalles de impresión sobre el rango del analizador de frecuencia. Muestra la frecuencia de inicio y parada según lo definido por los ajustes predeterminados actuales en el módulo RF. Al inicio recibe la configuración predeterminada establecida como 1,180 - 1,220 GHz.
+* Reconfigura el rango.  Partiendo de la misma frecuencia de inicio predeterminada (1,180GHz), pero limitada a 10Mhz span para que la exploración sea ahora 1,190 - 1,200MHz.
 * Un par de exploraciones en este nuevo rango
 * Una gama reconfigurada que reutiliza la última frecuencia de parada y la usa como nueva frecuencia de inicio, por lo que la nueva exploración será de 1.200 a 1210MHz
 * Repita este esquema de reconfiguración hasta llegar a 2.700 Mhz y luego comenzar a 15MHz que es la frecuencia más baja soportada.

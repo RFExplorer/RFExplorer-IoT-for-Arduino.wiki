@@ -78,17 +78,19 @@ Note: If you need to measure run time of your code, consider using the [micros()
 ***
 ## Table of contents
 
-* [Class RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfexplorer_3gp_iot)
-* [Class RFEConfiguration](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfeconfiguration)
-* [Class RFESweepData](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfesweepdata)
-* [Error Handling of RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#manejo-de-errores-rfexplorer_3gp_iot)
-* [Messages of RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#class-rfexplorer_3gp_iot)
+* [Class RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#class-rfexplorer_3gp_iot)
+* [Class RFEConfiguration](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#class-rfeconfiguration)
+* [Class RFESweepData](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#class-rfesweepdata)
+* [Error Handling of RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#error-handling-rfexplorer_3gp_iot)
+* [Messages of RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#messages-rfexplorer_3gp_iot)
 
 ***
 ## Class RFExplorer_3GP_IoT
 
 ### Function `void init()`
 
+Initialize necessary elements in RF Explorer.
+Call this function one time at the beginning.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -96,6 +98,7 @@ Note: If you need to measure run time of your code, consider using the [micros()
 
 ### Function `void resetHardware()`
 
+Hardware restart to RF Explorer RFExplorer 3G+ IoT. It place Reset pin at low level for a certain time.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -130,7 +133,7 @@ Example:
 
 ### Function `void requestConfig()`
 
-Request RF Explorer command to receive Current_Config from RFExplorer 3G+ IoT
+Request RF Explorer command to receive current configuration from RFExplorer 3G+ IoT
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -152,7 +155,7 @@ Example:
 ```
 ### Function `void setHold()`
 
-
+Stop spectrum analyzer data dump.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -160,7 +163,7 @@ Example:
 
 ### Function `void setRun()`
 
-
+Start the device if it was previously stopped.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -168,7 +171,7 @@ Example:
 
 ### Function `void sleep()`
 
-
+Shutdown RF Explorer unit.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -184,16 +187,16 @@ Example:
 
 ### Function `uint8_t processReceivedString()`
 
-Also [error handling ](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#manejo-de-errores-rfexplorer_3gp_iot). 
+Also [error handling ](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#error-handling-rfexplorer_3gp_iot). 
 
 
 | Parameter | Type | Description |
 |---|---|---|
-| Return |uint8_t |0 if it is sucess. Look at [Error Handling ](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#manejo-de-errores-rfexplorer_3gp_iot) in other case|
+| Return |uint8_t |0 if it is sucess. Look at [Error Handling ](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#error-handling-rfexplorer_3gp_iot) in other case|
 
 ### Function `uint8_t getLastMessage()`
 
-For more information [Messages](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#tipos-de-mensajes-rfexplorer_3gp_iot)
+For more information [Messages](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#messages-rfexplorer_3gp_iot)
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -410,7 +413,7 @@ Get Serial Number of devices RF Explorer
 
 ### Function `uint32_t getFrequencyKHZ(uint16_t nStep)`
 
-Get value of frequency span start (lower) of the last received configuration
+Returns value in frequency given a certain step.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -419,6 +422,7 @@ Get value of frequency span start (lower) of the last received configuration
 
 ### Function `int16_t getAmplitudeDBM(uint16_t nStep)`
 
+Returns value in amplitude given a certain step.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -433,6 +437,7 @@ Get value of frequency span start (lower) of the last received configuration
 
 ### Function `uint32_t getStartFrequencyKHZ()`
 
+Gets the initial value of the frequency corresponding to the last data sweep.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -440,7 +445,7 @@ Get value of frequency span start (lower) of the last received configuration
 
 ### Function `uint32_t getEndFrequencyKHZ()`
 
-
+Gets stop value of the frequency corresponding to the last data sweep.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -448,13 +453,15 @@ Get value of frequency span start (lower) of the last received configuration
 
 ### Function `uint32_t getStepFrequencyHZ()`
 
-
+Gets frequency corresponding to the step size of the last data sweep.
 
 | Parameter | Type | Description |
 |---|---|---|
 | Return |uint32_t | Frequency in Hz of step |
 
 ### Function `uint16_t getTotalSteps()`
+
+Get number ot total points of the last data sweep.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -469,7 +476,7 @@ Get value of frequency span start (lower) of the last received configuration
 | 2 | _SWEEP_MESSAGE		| Message RFESweepData
 | 3 | _MODEL_MESSAGE		| Model of RFExplorer
 | 4 | _UNKNOWN_MESSAGE		| Message not processed and unknown
-| 5 | _ERROR_MESSAGE 		| Error. Look at section [error handling](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#Messages-rfexplorer_3gp_iot)
+| 5 | _ERROR_MESSAGE 		| Error. Look at section [error handling](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#error-handling-rfexplorer_3gp_iot)
 | 6 | _SERIALNUMBER_MESSAGE     | Serial Number RFExplorer 3G+ IoT
 
 ***

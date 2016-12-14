@@ -284,6 +284,7 @@ Example:
 
 ### Function `uint32_t getStartKHZ()`
 
+Get value of frequency span start (lower) of the last received configuration
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -292,6 +293,7 @@ Example:
 
 ### Function `uint32_t getEndKHZ()`
 
+Get Value of frequency span end (higher) of the last received configuration
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -300,6 +302,7 @@ Example:
 
 ### Function `uint32_t getStepHZ()`
 
+Get Value of frequency of sample step of the last received configuration
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -308,6 +311,7 @@ Example:
 
 ### Function `uint16_t getFreqSpectrumSteps()`
 
+Gets the total steps of the last received configuration.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -316,6 +320,7 @@ Example:
 
 ### Function `eMode getModeRFE()`
 
+Get Mode of codified values
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -324,14 +329,33 @@ Example:
 
 ### Function `uint32_t getMinFreqKHZ()`
 
+Get Min supported frequency value for the selected RF circuit and mode
 
 | Parameter | Type | Description |
 |---|---|---|
 | Return | uint32_t| Min frequency in KHz|
 
+### Función `uint32_t getMaxFreqKHZ()`
+
+Get Max supported frequency value for the selected RF circuit and mode
+
+Obtiene el valor máximo de frecuencia que soporta el dispositivo 3G+ IoT.
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return |uint32_t | Max frequency in KHz|
+
+### Función `uint32_t getRBWKHZ()`
+
+Get Resolution Bandwidth currently selected 
+
+| Parameter | Type | Description |
+|---|---|---|
+| Return |uint32_t | Frequency in KHz of RBW|
 
 ### Function `uint32_t getMaxSpanKHZ()`
 
+Get Max supported Span value for the selected RF circuit and mode
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -340,6 +364,7 @@ Example:
 
 ### Function `uint16_t getOffset_dB()`
 
+Get OffsetDB manually specified in the unit, including sign 
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -347,6 +372,7 @@ Example:
 
 ### Function `eCalculator getCalculatorRFE()`
 
+et Mode use to process
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -355,6 +381,7 @@ Example:
 
 ### Function `eModel getMainBoardModel()`
 
+Get Codified values for devices RF Explorer
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -363,6 +390,7 @@ Example:
 
 ### Function `char* getRFExplorerFirmware()`
 
+Get Standard Version Firmware format xx.yy, may change format for betas or custom versions
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -371,6 +399,7 @@ Example:
 
 ### Function `char* getRFExplorerSerialNumber()`
 
+Get Serial Number of devices RF Explorer  
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -381,6 +410,7 @@ Example:
 
 ### Function `uint32_t getFrequencyKHZ(uint16_t nStep)`
 
+Get value of frequency span start (lower) of the last received configuration
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -439,7 +469,7 @@ Example:
 | 2 | _SWEEP_MESSAGE		| Message RFESweepData
 | 3 | _MODEL_MESSAGE		| Model of RFExplorer
 | 4 | _UNKNOWN_MESSAGE		| Message not processed and unknown
-| 5 | _ERROR_MESSAGE 		| Error. Look at section [error handling](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-Spanish#manejo-de-errores-rfexplorer_3gp_iot)
+| 5 | _ERROR_MESSAGE 		| Error. Look at section [error handling](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#Messages-rfexplorer_3gp_iot)
 | 6 | _SERIALNUMBER_MESSAGE     | Serial Number RFExplorer 3G+ IoT
 
 ***

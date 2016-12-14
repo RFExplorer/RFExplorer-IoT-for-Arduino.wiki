@@ -1,3 +1,5 @@
+# Ejemplo RFE_IoT_SweepAndChangeConfig
+
 Este es un ejemplo más complejo usando RF Explorer 3G+ IoT, basado en[ejemplo RFE_IoT_GetPeak](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example-in-Spanish).
 
 La principal limitación de RFE_IoT_GetPeak es la selección del rango de frecuencia, utilizado por defecto y no seleccionado en realidad por el boceto de Arduino.
@@ -8,9 +10,11 @@ Inicializa el módulo de RF, luego solicita los detalles de configuración y com
 
 ## ¿Cómo ejecutarlo?
 
-Cargue el ejemplo RFE_IoT_SweepAndChangConfig en el Arduino DUE y vea los resultados en el Serial Monitor del entorno de Arduino.
+Este sketch  configura varios rangos de análisis en  frecuencia. Diferente frecuencias de inicio y parada de exploración, mostrando iterativamente el resultado de señal pico capturado en cada uno de ellos.
 
-_Opcional_: Utilice una fuente de señal como RF Explorer Signal Generator, sintonizado a 1,2 GHz. El generador será útil para mostrar la actividad real.
+Utilizará la configuración por defecto del analizador. Tras ello incrementará dicho rango en los barridos
+
+Comienza en la gama de frecuencia más baja posible de 15MHz y, usando un span de 10MHz, hará algunos barridos configurables, después incrementará a la ranura siguiente (15 + 10 = 25MHz) que comienza otra vez hasta que consigue hasta la frecuencia apoyada máxima de 2700MHz
 
 ## Resultados esperados
 
@@ -19,41 +23,45 @@ Como se muestra a continuación, la salida en el Serial Monitor incluye la sigui
 * Encabezado y versión de la librería IoT
 * Un print _New Config_ que indica cuando el módulo envía la configuración actual
 * Un par de detalles de impresión sobre el rango del analizador de frecuencia. Muestra la frecuencia de inicio y parada según lo definido por los ajustes predeterminados actuales en el módulo RF. Por simplicidad, este ejemplo no cambia la configuración predeterminada establecida como 1,180 - 1,220 GHz.
-* Escaneo continuo sobre ese rango. Se muestra en pantalla el valor de pico de la señal detectada.
-* En la imagen siguiente, podemos ver primero un análisis durante un tiempo del nivel de ruido. Los niveles en el rango de -98 a -100dBm son dicho nivel de ruido, no se detecta ninguna señal real.
-* En algún momento una clara y potente señal de 1,2 GHz comienza a transmitir cerca y por lo tanto se detecta. Es una señal de -20dBm.
+* Una gama reconfigurada que reutiliza la misma frecuencia de inicio predeterminada, pero limitada a 10Mhz span para que la exploración sea ahora 1.190 - 1.200MHz.
+* Un par de exploraciones en este nuevo rango
+* Una gama reconfigurada que reutiliza la última frecuencia de parada y la usa como nueva frecuencia de inicio, por lo que la nueva exploración será de 1.200 a 1210MHz
+* Repita este esquema de reconfiguración hasta llegar a 2.700 Mhz y luego comenzar a 15MHz que es la frecuencia más baja soportada.
+* Etc.
 
-## Detailed source code description
+## Descripción detallada del código fuente
 
-A couple of constant #define symbols allows different configuration of the same sketch:
+Un par de símbolos #define constantes permite diferentes configuraciones del mismo boceto:
 
-* _SPAN_KHZ: span scan in MHZ to use in the code
-* _SWEEPS: Number of sweeps for each configuration
+* _SPAN_KHZ: exploración de extensión en MHZ para usar en el código
+* _SWEEPS: Número de barridos para cada configuración
 
-The main difference (in code) with the simpler example is this new _if clause_ where we end up changing the configuration by using the `g_objRF.sendNewConfig(nStartFreqKHZ, nEndFreqKHZ)` function:
+La principal diferencia (en código) con el ejemplo más simple es esta nueva cláusula _if en la que terminamos cambiando la configuración usando la función `g_objRF.sendNewConfig (nStartFreqKHZ, nEndFreqKHZ)`:
 
->             if (bChangeConfig == true)
->             {
->                 //Get configuration from RF module and add to constant defined values
->                 unsigned long int nStartFreqKHZ = g_objRF.getConfiguration()->getStartKHZ() + _SPAN_KHZ;
->                 unsigned long int nEndFreqKHZ = nStartFreqKHZ + _SPAN_KHZ;
->                 if (nEndFreqKHZ > g_objRF.getConfiguration()->getMaxFreqKHZ()) 
->                 {
->                     //Frequency limit, reconfigure with minimum value of RF module
->                     nStartFreqKHZ = g_objRF.getConfiguration()->getMinFreqKHZ();
->                     nEndFreqKHZ = nStartFreqKHZ + _SPAN_KHZ;
->                 }
->                 //Send Command to change RF module configuration
->                 g_objRF.sendNewConfig(nStartFreqKHZ, nEndFreqKHZ);
->             }
+```C++
+        if (bChangeConfig == true)
+        {
+            //Get configuration from RF module and add to constant defined values
+            unsigned long int nStartFreqKHZ = g_objRF.getConfiguration()->getStartKHZ() + _SPAN_KHZ;
+            unsigned long int nEndFreqKHZ = nStartFreqKHZ + _SPAN_KHZ;
+            if (nEndFreqKHZ > g_objRF.getConfiguration()->getMaxFreqKHZ()) 
+            {
+                //Frequency limit, reconfigure with minimum value of RF module
+                nStartFreqKHZ = g_objRF.getConfiguration()->getMinFreqKHZ();
+                nEndFreqKHZ = nStartFreqKHZ + _SPAN_KHZ;
+            }
+            //Send Command to change RF module configuration
+            g_objRF.sendNewConfig(nStartFreqKHZ, nEndFreqKHZ);
+        }
+```
 
-## Further changes
+## Otros cambios
 
-Simple code changes will allow you to make this code work in very different and useful ways:
+Los simples cambios de código le permitirán hacer que este código funcione de formas muy diferentes y útiles:
 
-* Change _SPAN_KHZ to other values in valid range to suit your needs. The wider the span, the lower the resolution but the faster will the full range will be covered.
-* Change _SWEEPS to report more or less sweep scans. You may also replace with a variable to remain scanning on a particular range for longer if no signal is detected above certain threshold, etc.
-* Change the start/stop ranges, for that the line with `if (nEndFreqKHZ > g_objRF.getConfiguration()->getMaxFreqKHZ())` would change to something like `if (nEndFreqKHZ > nMyValue)`. An example on how to scan the FM broadcast range only:
+* Cambie _SPAN_KHZ a otros valores en un rango válido para satisfacer sus necesidades. Cuanto más ancho sea el span, menor será la resolución pero más rápido se cubrirá el rango completo.
+* Cambiar _SWEEPS para reportar más o menos exploraciones de barrido. También puede reemplazar con una variable para permanecer explorando en un rango particular durante más tiempo si no se detecta ninguna señal por encima de cierto umbral, etc.
+* Cambiar los rangos de inicio / parada, para que la línea con `si (nEndFreqKHZ> g_objRF.getConfiguration () -> getMaxFreqKHZ ())` cambiaría a algo como `if (nEndFreqKHZ> nMyValue)`. Un ejemplo de cómo escanear sólo el rango de transmisión FM:
 
 >                 if (nEndFreqKHZ > 108000) 
 >                 {

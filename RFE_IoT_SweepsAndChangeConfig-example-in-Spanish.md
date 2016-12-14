@@ -29,6 +29,8 @@ Como se muestra a continuación, la salida en el Serial Monitor incluye la sigui
 * Realiza dos escaneos
 * Nueva configuración, escaneo , nueva configuración, escaneo, etc. Repite este esquema de reconfiguración hasta superar la frecuencia máxima de 2700 Mhz. En este caso comenzará a 15MHz que es la frecuencia más baja soportada.
 
+![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/Example2Result.png)
+
 ## Descripción detallada del código fuente
 
 Un par de símbolos #define constantes permite diferentes configuraciones del mismo boceto:

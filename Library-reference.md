@@ -82,8 +82,8 @@ Note: If you need to measure run time of your code, consider using the [micros()
 * [Class RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#class-rfexplorer_3gp_iot)
 * [Class RFEConfiguration](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#class-rfeconfiguration)
 * [Class RFESweepData](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#class-rfesweepdata)
-* [Error Handling of RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#error-handling-rfexplorer_3gp_iot)
 * [Messages of RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#messages-rfexplorer_3gp_iot)
+* [Error Handling of RFExplorer_3GP_IoT](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#error-handling-rfexplorer_3gp_iot)
 
 ***
 ## Class RFExplorer_3GP_IoT
@@ -121,7 +121,7 @@ Example:
 ```
 ### Function `void changeNumberSteps(uint16_t nSteps)`
 
-Change the number of steps in frequency for optimum processing. The greater number of steps, the greater the RBW, but the longer processing time is required and more RAM is required to store all the steps. Recommended for Arduino DUE - 512 points. Recommended for Seeeduino - 240 points. As a clarifying note, and for users who know and work with the RF Explorer family; [Handheld devices ](www.rf-explorer.com/models)  have a fixed number of steps of 112.
+Change the number of steps in frequency for optimum processing. The greater number of steps, the greater the RBW, but the longer processing time is required and more RAM is required to store all the steps. Recommended for Arduino DUE - 512 points. Recommended for Seeeduino - 240 points. As a clarifying note, and for users who know and work with the RF Explorer family; [Handheld devices](www.rf-explorer.com/models) have a fixed number of steps of 112.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -174,7 +174,7 @@ Start the device if it was previously stopped.
 
 ### Function `void sleep()`
 
-Shutdown RF Explorer unit.
+Shutdown RF Explorer unit. It needs a resetHardware() to reactivate.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -192,7 +192,7 @@ Critical function: Update this circular buffer periodically to avoid loss of inf
 
 ### Function `uint8_t processReceivedString()`
 
-Function that processes the different [types of Messages](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#messages-rfexplorer_3gp_iot) in RFExplorer that are stored in the Circular Buffer. It also manages [error handling. ](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#error-handling-rfexplorer_3gp_iot). 
+Function that processes the different [types of messages](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#messages-rfexplorer_3gp_iot) in RFExplorer that are stored in the Circular Buffer. It also manages [error handling. ](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#error-handling-rfexplorer_3gp_iot). 
 
 Critical function. This method stores information in the RFEConfiguration class (last device configuration) and in the RFESweepData class (last set of valid data).
 
@@ -203,6 +203,7 @@ Critical function. This method stores information in the RFEConfiguration class 
 ### Function `uint8_t getLastMessage()`
 
 Returns the message type of the last process performed in processReceivedString (). It therefore identifies the type of information received to act in each case.
+
 Valid types of messages are constants such as: _CONFIG_MESSAGE / _SWEEP_MESSAGE / _MODEL_MESSAGE / _UNKNOWN_MESSAGE / _ERROR_MESSAGE / _SERIALNUMBER_MESSAGE
 
 For more information [Messages](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference#messages-rfexplorer_3gp_iot)
@@ -314,7 +315,6 @@ Get Value of frequency span end (higher) of the last received configuration
 |---|---|---|
 | Return | uint32_t| Stop frequency in KHz|
 
-
 ### Function `uint32_t getStepHZ()`
 
 Get Value of frequency of sample step of the last received configuration
@@ -322,7 +322,6 @@ Get Value of frequency of sample step of the last received configuration
 | Parameter | Type | Description |
 |---|---|---|
 | Return | uint32_t| Step frequency in Hz|
-
 
 ### Function `uint16_t getFreqSpectrumSteps()`
 
@@ -332,7 +331,6 @@ Gets the total steps of the last received configuration.
 |---|---|---|
 | Return | uint16_t| Number of total steps|
 
-
 ### Function `eMode getModeRFE()`
 
 Get Mode of codified values
@@ -341,10 +339,9 @@ Get Mode of codified values
 |---|---|---|
 | Return | eMode| Mode |
 
-
 ### Function `uint32_t getMinFreqKHZ()`
 
-Get Min supported frequency value for the selected RF circuit and mode
+Get Min frequency value for the selected RF circuit and mode
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -352,9 +349,7 @@ Get Min supported frequency value for the selected RF circuit and mode
 
 ### Función `uint32_t getMaxFreqKHZ()`
 
-Get Max supported frequency value for the selected RF circuit and mode
-
-Obtiene el valor máximo de frecuencia que soporta el dispositivo 3G+ IoT.
+Get Max frequency value for the selected RF circuit and mode
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -376,7 +371,6 @@ Get Max supported Span value for the selected RF circuit and mode
 |---|---|---|
 | Return | uint32_t| Initial frequency in KHz|
 
-
 ### Function `uint16_t getOffset_dB()`
 
 Get OffsetDB manually specified in the unit, including sign 
@@ -387,21 +381,19 @@ Get OffsetDB manually specified in the unit, including sign
 
 ### Function `eCalculator getCalculatorRFE()`
 
-et Mode use to process
+Get Mode use to process results
 
 | Parameter | Type | Description |
 |---|---|---|
 | Return | eCalculator | Process Mode. Possible values: 0=NORMAL, 1=MAX, 2=AVG, 3=OVERWRITE, 4=MAX_HOLD|
 
-
 ### Function `eModel getMainBoardModel()`
 
-Get Codified values for devices RF Explorer
+Get Codified values for devices RF Explorer. The value returned by the 3G + IoT will be 5 corresponding to the module MWSUB3G
 
 | Parameter | Type | Description |
 |---|---|---|
 | Return | eModel | Model |
-
 
 ### Function `char* getRFExplorerFirmware()`
 
@@ -429,7 +421,7 @@ Returns value in frequency given a certain step.
 
 | Parameter | Type | Description |
 |---|---|---|
-| Return |uint32_t Frequency in KHz |
+| Return |uint32_t | Frequency in KHz |
 | nStep|int16_t | Number of Step|
 
 ### Function `int16_t getAmplitudeDBM(uint16_t nStep)`
@@ -438,14 +430,14 @@ Returns value in amplitude given a certain step.
 
 | Parameter | Type | Description |
 |---|---|---|
-| Return |int16_t | Amplitud en dBm |
+| Return |int16_t | Amplitude in dBm |
 | nStep|int16_t | Number of Step|
 
 ### Function `uint16_t_t getPeakStep()`
 
 | Parameter | Type | Description |
 |---|---|---|
-| Return |uint16_t | Number of Step for max value of amplitude|
+| Return |uint16_t | Number of Step where max value of amplitude are founded|
 
 ### Function `uint32_t getStartFrequencyKHZ()`
 

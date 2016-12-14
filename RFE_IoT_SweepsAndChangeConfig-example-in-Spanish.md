@@ -6,11 +6,11 @@ La principal limitación del ejemplo RFE_IoT_GetPeak es la selección de un rang
 
 ## ¿Qué es lo que hace?
 
-Este sketch  configura varios rangos de análisis en  frecuencia. Diferente frecuencias de inicio y parada de exploración, mostrando iterativamente el resultado de señal pico capturado en cada uno de ellos.
+Este sketch  configura varios rangos de análisis en frecuencia. Utiliza diferentes frecuencias de inicio y parada en el escaneo, mostrando iterativamente el resultado de la señal máxima capturado en cada uno de esos rangos.
 
-Utilizará la configuración por defecto del analizador. Tras ello incrementará dicho rango en los barridos
+Utilizará la configuración por defecto del analizador. Tras ello incrementará el rango de Span configurado por el usuario para establecer los barridos.
 
-Comienza en la gama de frecuencia más baja posible de 15MHz y, usando un span de 10MHz, hará algunos barridos configurables, después incrementará a la ranura siguiente (15 + 10 = 25MHz) que comienza otra vez hasta que consigue hasta la frecuencia apoyada máxima de 2700MHz
+Por ejemplo en la gama de frecuencia más baja posible de 15MHz y, usando un span de 10MHz, realizará una secuencia de barridos configurables. Después incrementará el rango a la ranura siguiente (15 + 10 = 25MHz) y continuará con el escaneo. Continuará indefinidamente hasta la frecuencia máxima de 2700MHz. Momento en el que volverá a configurarse a 15MHz y vuelta a empezar. Es un análisis exhaustivo del espectro.
 
 ## ¿Cómo ejecutarlo?
 
@@ -23,20 +23,20 @@ Como se muestra a continuación, la salida en el Serial Monitor incluye la sigui
 * Encabezado y versión de la librería IoT
 * Un print _New Config_ que indica cuando el módulo envía la configuración actual
 * Un par de detalles de impresión sobre el rango del analizador de frecuencia. Muestra la frecuencia de inicio y parada según lo definido por los ajustes predeterminados actuales en el módulo RF. Al inicio recibe la configuración predeterminada establecida como 1,180 - 1,220 GHz.
-* Reconfigura el rango.  Partiendo de la misma frecuencia de inicio predeterminada (1,180GHz), pero limitada a 10Mhz span para que la exploración sea ahora 1,190 - 1,200MHz.
-* Un par de exploraciones en este nuevo rango
-* Una gama reconfigurada que reutiliza la última frecuencia de parada y la usa como nueva frecuencia de inicio, por lo que la nueva exploración será de 1.200 a 1210MHz
-* Repita este esquema de reconfiguración hasta llegar a 2.700 Mhz y luego comenzar a 15MHz que es la frecuencia más baja soportada.
-* Etc.
+* Reconfigura el rango.  Partiendo la misma frecuencia de inicio predeterminada (1,180GHz) le suma 10MHz para formar el nStartFreqKHZ. El Span está configurado por una constante de 10Mhz span. En definitiva el escaneo sera ahora 1,190 - 1,200GHz.
+* Realiza escáneos en este nuevo rango de acuerdo a la constante Sweep que en este caso se encuentra a 2. Analiza los datos recibidos y muestra el valor en amplitud de la frecuencia más alta encontrada
+* Reconfigura el rango. Utiliza la última frecuencia de parada y la usa como nueva frecuencia de inicio, por lo que la nueva exploración será de 1.200 a 1210MHz
+* Realiza dos escaneos
+*  Nueva configuración, escaneo , nueva configuración, escaneo, etc. Repite este esquema de reconfiguración hasta superar la frecuencia máxima de 2700 Mhz. En este caso comenzará a 15MHz que es la frecuencia más baja soportada.
 
 ## Descripción detallada del código fuente
 
 Un par de símbolos #define constantes permite diferentes configuraciones del mismo boceto:
 
-* _SPAN_KHZ: exploración de extensión en MHZ para usar en el código
+* _SPAN_KHZ: Span en KHz para el ánalisis en frecuencia que realiza el código
 * _SWEEPS: Número de barridos para cada configuración
 
-La principal diferencia (en código) con el ejemplo más simple es esta nueva cláusula _if en la que terminamos cambiando la configuración usando la función `g_objRF.sendNewConfig (nStartFreqKHZ, nEndFreqKHZ)`:
+La principal diferencia (en código) con el ejemplo más simple es esta nueva condición _if en la que terminamos modificando la configuración usando la función `g_objRF.sendNewConfig (nStartFreqKHZ, nEndFreqKHZ)`:
 
 ```C++
         if (bChangeConfig == true)
@@ -57,15 +57,17 @@ La principal diferencia (en código) con el ejemplo más simple es esta nueva cl
 
 ## Otros cambios
 
-Los simples cambios de código le permitirán hacer que este código funcione de formas muy diferentes y útiles:
+Pequeños cambios de código le permitirán hacer que este programa funcione de formas muy diferentes y útiles:
 
 * Cambie _SPAN_KHZ a otros valores en un rango válido para satisfacer sus necesidades. Cuanto más ancho sea el span, menor será la resolución pero más rápido se cubrirá el rango completo.
-* Cambiar _SWEEPS para reportar más o menos exploraciones de barrido. También puede reemplazar con una variable para permanecer explorando en un rango particular durante más tiempo si no se detecta ninguna señal por encima de cierto umbral, etc.
-* Cambiar los rangos de inicio / parada, para que la línea con `si (nEndFreqKHZ> g_objRF.getConfiguration () -> getMaxFreqKHZ ())` cambiaría a algo como `if (nEndFreqKHZ> nMyValue)`. Un ejemplo de cómo escanear sólo el rango de transmisión FM:
+* Cambiar _SWEEPS para reportar más o menos barridos en el rango solicitado. También puede modificar una variable para permanecer analizando un rango particular durante más tiempo si no se detecta ninguna señal por encima de cierto umbral, etc.
+* Cambiar los rangos de inicio / parada. Substituir la línea  `if (nEndFreqKHZ> g_objRF.getConfiguration () -> getMaxFreqKHZ ())` a algo como `if (nEndFreqKHZ> nMyValue)`. Un ejemplo de cómo escanear sólo el rango de transmisión FM sería:
 
->                 if (nEndFreqKHZ > 108000) 
->                 {
->                     //set new start frequency in FM broadcast range
->                     nStartFreqKHZ = 87500;
->                     nEndFreqKHZ = nStartFreqKHZ + _SPAN_KHZ;
->                 }
+```C++
+        if (nEndFreqKHZ > 108000) 
+        {
+            //set new start frequency in FM broadcast range
+            nStartFreqKHZ = 87500;
+            nEndFreqKHZ = nStartFreqKHZ + _SPAN_KHZ;
+        }
+```

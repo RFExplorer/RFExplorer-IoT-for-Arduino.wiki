@@ -27,6 +27,6 @@ Como se muestra a continuación, la salida en el Serial Monitor incluye la sigui
 
 ## Descripción detallada del código fuente
 
-Como se describe en la [referencia de la biblioteca] (https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-spanish), la función `setup ()` configura la comunicación requerida, con algunos retrasos intermedios Para garantizar la correcta inicialización del hardware.
+Como se describe en la [referencia de la librería] (https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference-in-spanish), la función `setup ()` configura la comunicación requerida y establece algún delay() para garantizar la correcta inicialización del hardware.
 
-Después, el boceto de Arduino ejecutará la función `loop ()` capturando continuamente los datos análizados del módulo RF Explorer 3G + IoT.
+Después, el sketch de Arduino ejecutará la función `loop ()` capturando continuamente los datos análizados del módulo RF Explorer 3G + IoT.

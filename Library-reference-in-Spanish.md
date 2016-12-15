@@ -28,7 +28,7 @@ Para el caso específico de la librería RF Explorer 3G+ IoT y usando como base 
 * **`setup()`**:
  * Inicializa el Hardware y las comunicaciones UART
  * El módulo MWSUB3G se conecta a 115200bps
- * El Monitor Serial (UART3 secundaria a través del Puerto USB) se configura a 57600bps
+ * El Monitor Serial (UART0 a través del Puerto USB) se configura a 57600bps
  * Se llama la función `requestConfig()` para recibir la configuración del módulo MWSUB3G
 
 * **`loop()`**:
@@ -37,16 +37,18 @@ Para el caso específico de la librería RF Explorer 3G+ IoT y usando como base 
 
 ## Descripción del bucle de captura
 
-Probablemente el aspecto más importante de entender es, el ciclo de  captura de datos de manera contínua desde el módulo analizador RF Explorer 3G+ IoT. Las dos funciones que gestionan la captura de información entre el módulo RF y el sketch de Arduino son:
+Probablemente el aspecto más importante de entender es, el ciclo de  captura de datos de manera continua del módulo analizador RF Explorer 3G+ IoT y el sketch de Arduino. El RF Explorer 3G + IoT envía datos a la UART de Arduino en tiempo real, por lo que es importante que el código de Arduino esté correctamente programado para realizar la tarea de manejar este flujo masivo de información.
 
-* **`updateBuffer()`**: Esta función obtiene los bytes capturados por la UART de Arduino y los almacena internamente en el buffer interno de la librería IoT.
+Las dos funciones que gestionan la captura de información entre el módulo RF y el sketch de Arduino son:
+
+* **`updateBuffer()`**: Esta función obtiene los bytes capturados por la UART de Arduino y los almacena internamente en el buffer interno de la librería IoT. Esta función es importante para evitar el desbordamiento de la UART de Arduino.
 * **`processReceivedString()`**: Esta función procesa todos los bytes almacenados internamente y los convierte en los datos y comandos de alto nivel que puede usar el sketch de Arduino.
 
 Ambas funciones descritas arriba deben ser ejecutadas periódicamente en la función `loop()` del Sketch, para asegurarnos de que toda la información transmitida por el módulo RF es correctamente capturada y procesada. Si dichas funciones no son llamadas con la suficiente regularidad, la información transmitida por el módulo puede perderse total o parcialmente.
 
 ### Implementación correcta del bucle de captura en un Sketch
 
-En cualquier sketch de Arduino se deben realizar llamadas frecuentes tanto a `updateBuffer()` (número 1 en la imagen siguiente) como a `processReceivedString()` (número 2 en la imagen). Estrictamente en ése orden.
+En cualquier sketch de Arduino en el que se utilice RF Explorer 3G+ IoT se deben realizar llamadas frecuentes tanto a `updateBuffer()` (número 1 en la imagen siguiente) como a `processReceivedString()` (número 2 en la imagen). Estrictamente en ése orden.
 
 El resultado devuelto por `processReceivedString()` se puede utilizar para procesar externamente la información, como se muestra en el bloque 3 de la imagen. El código utilizado en el bucle debe ser rápido y sencillo, para evitar que se produzcan demoras que puedan ocasionar la pérdida de información transmitida por el módulo RF.
 
@@ -68,6 +70,7 @@ En esta imagen del Serial Monitor podemos ver que, tras los caracteres de inicio
 
 **Como solucionar errores en el bucle de captura**: 
 * Utilizar un código sin retrasos ni esperas activas (procesamiento mas rápido)
+* Llame a las funciones de  captura en más de una ocasión.
 * Seleccionar baudrates  de menor velocidad
 * Mejorar el rendimiento del sketch
 * Detener temporalmente la comunicación con el módulo RF usando funciones `setHold()` y `setRun()`
@@ -110,7 +113,7 @@ Cambia la velocidad de comunicación de RF Explorer con la UART principal. El ca
 | Parámetro | Tipo | Descripción |
 |---|---|---|
 | Retorno | void | - |
-| nbaudrate | uint32_t | Nueva velocidad (bps) para la comunicación asíncrona con la UART. Las velocidades de transmisión disponibles para Arduinos de 8 bit (como Seeeduino) son: 2400, 4800, 9600, 19200, 38400, 57600. Para Arduino DUE (u otros modelos basados en ARM) es posible alcanzar una velocidad de 115200 |
+| nbaudrate | uint32_t | Nueva velocidad (bps) para la comunicación asíncrona con la UART. Las velocidades de transmisión disponibles para Arduinos de 8 bit (como Seeeduino) son: 2400, 4800, 9600, 19200, 38400, 57600. Para Arduino Due (u otros modelos basados en ARM) es posible alcanzar una velocidad de 115200 |
 
 Ejemplo: 
 ```C++
@@ -120,7 +123,7 @@ Ejemplo:
 ### Función `void changeNumberSteps(uint16_t nSteps)`
 
 Cambia el número de pasos en frecuencia para un procesamiento óptimo. A mayor número de pasos, mayor RBW pero en contraposición es necesario mayor tiempo de procesamiento y se necesita mayor RAM para almacenar todos los pasos.
-Recomendado para Arduino DUE - 512 puntos. Recomendado para Seeeduino - 240 puntos. Como nota aclaratoria, y para los usuarios que conocen y trabajan con la familia RF Explorer, [los dispositivos Handheld](http://www.rf-explorer.com/models)
+Recomendado para Arduino Due - 512 puntos. Recomendado para Seeeduino - 240 puntos. Como nota aclaratoria, y para los usuarios que conocen y trabajan con la familia RF Explorer, [los dispositivos Handheld](http://www.rf-explorer.com/models)
  poseen un número de pasos fijo de 112.
 
 | Parámetro | Tipo | Descripción |

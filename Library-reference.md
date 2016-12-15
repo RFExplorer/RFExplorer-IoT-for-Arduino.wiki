@@ -17,14 +17,14 @@ The implementation structure and layout follows the same pattern all standard Ar
 
 As usually, inside `setup()` you would configure all Arduino startup details, such as in/out pin configuration. In addition to that, the function should configure and initialize RF Explorer 3G+ IoT shield communication. In the same context, the main loop function would implement all recurring code to capture data from the RF module, such as get the signal peak from a scan.
 
-Specifically for RF Explorer 3G+ IoT, using [RFE_IoT_GetPeak example](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example) implemented in an Arduino DUE, the expected sketch structure is as follows:
+Specifically for RF Explorer 3G+ IoT, using [RFE_IoT_GetPeak example](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example) implemented in an Arduino Due, the expected sketch structure is as follows:
 
 ![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/ArduinoSketchSequenceSmall.png)
 
 * **`setup()`**:
  * Initialize hardware and UART communications
  * Connect RF module MWSUB3G up to 115200bps
- * The Serial Monitor (secondary UART3 using USB) configured at 57600bps
+ * The Serial Monitor (UART0 using USB) configured at 57600bps
  * Initial call to `requestConfig()` required to receive RF module MWSUB3G configuration
 
 * **`loop()`**:
@@ -121,7 +121,7 @@ Example:
 ```
 ### Function `void changeNumberSteps(uint16_t nSteps)`
 
-Change the number of steps in frequency for optimum processing. The greater number of steps, the greater the RBW, but the longer processing time is required and more RAM is required to store all the steps. Recommended for Arduino DUE - 512 points. Recommended for Seeeduino - 240 points. As a clarifying note, and for users who know and work with the RF Explorer family; [Handheld devices](http://www.rf-explorer.com/models) have a fixed number of steps of 112.
+Change the number of steps in frequency for optimum processing. The greater number of steps, the greater the RBW, but the longer processing time is required and more RAM is required to store all the steps. Recommended for Arduino Due - 512 points. Recommended for Seeeduino - 240 points. As a clarifying note, and for users who know and work with the RF Explorer family; [Handheld devices](http://www.rf-explorer.com/models) have a fixed number of steps of 112.
 
 | Parameter | Type | Description |
 |---|---|---|

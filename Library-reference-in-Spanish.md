@@ -18,7 +18,7 @@ La estructura de funcionamiento sigue el mismo sistema que todos los sketch para
 
 Tradicionalmente, en `setup()` se realiza la configuración del Arduino, por ejemplo, se dice que pines son de entrada y cuales son de salida. En nuestro caso particular se configura el módulo RF Explorer 3G+ IoT. Por otro lado, el loop es el código que se estará ejecutando continuamente, por ejemplo, obteniendo el máximo de una señal.
 
-Para el caso específico de la librería RF Explorer 3G+ IoT y usando como base el ejemplo [RFE_IoT_GetPeak](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example-in-Spanish) en un Arduino DUE, la estructura del sketch es la siguiente:
+Para el caso específico de la librería RF Explorer 3G+ IoT y usando como base el ejemplo [RFE_IoT_GetPeak](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example-in-Spanish) en un Arduino Due, la estructura del sketch es la siguiente:
 
 
 
@@ -37,7 +37,7 @@ Para el caso específico de la librería RF Explorer 3G+ IoT y usando como base 
 
 ## Descripción del bucle de captura
 
-Probablemente el aspecto más importante de entender es, el ciclo de  captura de datos continua desde el módulo analizador RF Explorer 3G+ IoT. Las dos funciones que gestionan la captura de información entre el módulo RF y el sketch de Arduino son:
+Probablemente el aspecto más importante de entender es, el ciclo de  captura de datos de manera contínua desde el módulo analizador RF Explorer 3G+ IoT. Las dos funciones que gestionan la captura de información entre el módulo RF y el sketch de Arduino son:
 
 * **`updateBuffer()`**: Esta función obtiene los bytes capturados por la UART de Arduino y los almacena internamente en el buffer interno de la librería IoT.
 * **`processReceivedString()`**: Esta función procesa todos los bytes almacenados internamente y los convierte en los datos y comandos de alto nivel que puede usar el sketch de Arduino.
@@ -46,7 +46,7 @@ Ambas funciones descritas arriba deben ser ejecutadas periódicamente en la func
 
 ### Implementación correcta del bucle de captura en un Sketch
 
-En cualquier sketch de Arduino se deben realizar llamadas frecuentes tanto a `updateBuffer()` (número 1 en la imagen siguiente) como a `processReceivedString()` (número 2 en la imagen), en ése orden.
+En cualquier sketch de Arduino se deben realizar llamadas frecuentes tanto a `updateBuffer()` (número 1 en la imagen siguiente) como a `processReceivedString()` (número 2 en la imagen). Estrictamente en ése orden.
 
 El resultado devuelto por `processReceivedString()` se puede utilizar para procesar externamente la información, como se muestra en el bloque 3 de la imagen. El código utilizado en el bucle debe ser rápido y sencillo, para evitar que se produzcan demoras que puedan ocasionar la pérdida de información transmitida por el módulo RF.
 
@@ -119,8 +119,8 @@ Ejemplo:
 
 ### Función `void changeNumberSteps(uint16_t nSteps)`
 
-Cambia el número de pasos en frecuencia para un procesamiento óptimo. A mayor número de pasos mayor RBW pero es necesario mayor tiempo de procesamiento y se necesita mayor RAM para almacenar todos los pasos.
-Recomendado para Arduino DUE - 512 puntos. Recomendado para Seeeduino - 240 puntos. Como nota aclaratoria, y para los usuarios que conocen y trabajan con la familia RF Explorer, [los dispositivos Handheld](www.rf-explorer.com/models)
+Cambia el número de pasos en frecuencia para un procesamiento óptimo. A mayor número de pasos, mayor RBW pero en contraposición es necesario mayor tiempo de procesamiento y se necesita mayor RAM para almacenar todos los pasos.
+Recomendado para Arduino DUE - 512 puntos. Recomendado para Seeeduino - 240 puntos. Como nota aclaratoria, y para los usuarios que conocen y trabajan con la familia RF Explorer, [los dispositivos Handheld](http://www.rf-explorer.com/models)
  poseen un número de pasos fijo de 112.
 
 | Parámetro | Tipo | Descripción |

@@ -2,7 +2,7 @@
 
 The RF Explorer IoT library enables advanced sketch to control IoT modules.
 
-![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/RFE_IOT_DUE_small.png)
+![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/RFE_IOT_DUE_small_transparent.png)
 
 Currently supported module:
 

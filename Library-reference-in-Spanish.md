@@ -11,14 +11,14 @@ La librería RF Explorer IoT para Arduino ha sido creada para utilizar toda la p
 
 Recomendamos los siguientes ejemplos para entender mejor el uso de la librería.
 
-* [Ejemplo RFE_IoT_GetPeak](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example)
-* [Ejemplo RFE_IoT_SweepAndChangeConfig](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_SweepAndChangeConfig-example)
+* [Ejemplo RFE_IoT_GetPeak](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example-in-Spanish)
+* [Ejemplo RFE_IoT_SweepAndChangeConfig](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_SweepsAndChangeConfig-example-in-Spanish)
 
 La estructura de funcionamiento sigue el mismo sistema que todos los sketch para Arduino: el uso de las funciones estándar `setup()` y `loop()`. 
 
 Tradicionalmente, en `setup()` se realiza la configuración del Arduino, por ejemplo, se dice que pines son de entrada y cuales son de salida. En nuestro caso particular se configura el módulo RF Explorer 3G+ IoT. Por otro lado, el loop es el código que se estará ejecutando continuamente, por ejemplo, obteniendo el máximo de una señal.
 
-Para el caso específico de la librería RF Explorer 3G+ IoT y usando como base el ejemplo [RFE_IoT_GetPeak](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example) en un Arduino DUE, la estructura del sketch es la siguiente:
+Para el caso específico de la librería RF Explorer 3G+ IoT y usando como base el ejemplo [RFE_IoT_GetPeak](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example-in-Spanish) en un Arduino DUE, la estructura del sketch es la siguiente:
 
 
 
@@ -120,7 +120,8 @@ Ejemplo:
 ### Función `void changeNumberSteps(uint16_t nSteps)`
 
 Cambia el número de pasos en frecuencia para un procesamiento óptimo. A mayor número de pasos mayor RBW pero es necesario mayor tiempo de procesamiento y se necesita mayor RAM para almacenar todos los pasos.
-Recomendado para Arduino DUE - 512 puntos. Recomendado para Seeeduino - 240 puntos. Como nota aclaratoria, y para los usuarios que conocen y trabajan con la familia RF Explorer; [los dispositivo Handheld](www.rf-explorer.com/models)  poseen un número de pasos fijo de 112.
+Recomendado para Arduino DUE - 512 puntos. Recomendado para Seeeduino - 240 puntos. Como nota aclaratoria, y para los usuarios que conocen y trabajan con la familia RF Explorer, [los dispositivos Handheld](www.rf-explorer.com/models)
+ poseen un número de pasos fijo de 112.
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|
@@ -282,7 +283,7 @@ Ejemplo:
 Acceso al objeto interno.
 Utilizado para realizar prints en el Serial Monitor de los distintos tipos de Serial que posee Arduino. En el caso del Arduino Due se encapsula HardwareSerial y en el caso de Seeeduino se encapsula SoftwareSerial. 
 
-Para más información mirar la referencia https://www.arduino.cc/en/Reference/Serial 
+Para más información consulte la referencia https://www.arduino.cc/en/Reference/Serial 
 
 | Parámetro | Tipo | Descripción |
 |---|---|---|

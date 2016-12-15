@@ -1,16 +1,16 @@
 # Ejemplo RFE_IoT_SweepsAndChangeConfig
 
-Este es un ejemplo más potente para usar RF Explorer 3G+ IoT, basado en [ejemplo RFE_IoT_GetPeak](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example-in-Spanish).
+Este es un ejemplo más avanzado para usar RF Explorer 3G+ IoT. Está basado en el [ejemplo RFE_IoT_GetPeak](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example-in-Spanish).
 
-La principal limitación del ejemplo RFE_IoT_GetPeak es la selección de un rango de frecuencia. En aquel ejemplo se utiliza la configuración por defecto y no se modifica por el sketch de Arduino.
+La principal limitación del ejemplo RFE_IoT_GetPeak es la selección de un rango de frecuencia. En aquel ejemplo se utilizaba la configuración por defecto y no era modificado por el sketch de Arduino.
 
 ## ¿Qué es lo que hace?
 
 Este sketch configura varios rangos de análisis en frecuencia. Utiliza diferentes frecuencias de inicio y parada en el escaneo, mostrando iterativamente el resultado de la señal máxima capturado en cada uno de esos rangos.
 
-Comenzará utilizando la configuración por defecto del analizador. Tras ello incrementará el rango de Span configurado por el usuario para establecer los barridos.
+Comenzará utilizando la configuración por defecto del analizador tras ello, incrementará el rango de Span, configurado por el usuario, para establecer los barridos.
 
-Por ejemplo en la gama de frecuencia más baja posible de 15MHz y, usando un span de 10MHz, realizará una secuencia de barridos configurables. Después incrementará el rango a la ranura siguiente (15 + 10 = 25MHz) y continuará con el escaneo. Seguirá hasta la frecuencia máxima de 2700MHz, momento en el que volverá a configurarse a 15MHz y reanudará el algoritmo. Es un análisis exhaustivo del espectro.
+Por ejemplo en la frecuencia más baja posible (15MHz) y, usando un span de 10MHz, realizará una secuencia de barridos. Después incrementará el rango a la ranura siguiente (15 + 10 = 25MHz) y continuará con el escaneo. Seguirá hasta la frecuencia máxima de 2700MHz, momento en el que volverá a configurarse a 15MHz y reanudará el algoritmo. Es un análisis exhaustivo del espectro.
 
 ## ¿Cómo ejecutarlo?
 
@@ -21,12 +21,11 @@ Cargue el ejemplo RFE_IoT_SweepsAndChangeConfig en el Arduino Due y vea los resu
 Como se muestra a continuación, la salida en el Serial Monitor incluye la siguiente información:
 
 * Encabezado y versión de la librería IoT
-* Un print _New Config_ que indica cuando el módulo envía la configuración actual
-* Un par de detalles de impresión sobre el rango del analizador de frecuencia. Muestra la frecuencia de inicio y parada según lo definido por los ajustes predeterminados actuales en el módulo RF. Al inicio recibe la configuración predeterminada establecida como 1,180 - 1,220 GHz.
-* Reconfigura el rango.  Partiendo la misma frecuencia de inicio predeterminada (1,180GHz) le suma 10MHz para formar el nStartFreqKHZ. El Span está configurado por una constante de 10Mhz span. En definitiva el escaneo mostrado sera ahora sobre la base de 1,190 - 1,200GHz.
-* Realiza escáneos en este nuevo rango de acuerdo a la constante Sweep que en este caso se encuentra a 2. Analiza los datos recibidos y muestra el valor en amplitud de la frecuencia más alta encontrada
-* Reconfigura el rango. Utiliza la última frecuencia de parada y la usa como nueva frecuencia de inicio, por lo que la nueva exploración será de 1,200 a 1,210GHz
-* Realiza dos escaneos
+* Un print _New Config_ que indica cuando el módulo 3G+ envía la configuración actual
+* Un par de detalles sobre el rango del analizador de frecuencia. Muestra la frecuencia de inicio y parada según lo definido por los ajustes predeterminados actuales en el módulo RF. La configuración predeterminada se establece como 1,180 - 1,220 GHz.
+* Realiza escaneos sobre este rango de acuerdo a la constante _SWEEP que en este caso se encuentra a 2. Por consiguiente asegura que al menos va a realizar dos escaneos sobre este rango de frecuencia. Analiza los datos recibidos y muestra el valor en amplitud de la frecuencia más alta encontrada.
+* Reconfigura el rango.  Partiendo de la frecuencia de inicio predeterminada (1,180GHz) le suma 10MHz para formar el nStartFreqKHZ. El Span está configurado por una constante de 10Mhz. En definitiva, el escaneo mostrado sera ahora sobre la base de 1,190 - 1,200GHz.
+* Realiza dos escaneos, analiza los datos recibidos y muestra el valor máximo.
 * Nueva configuración, escaneo , nueva configuración, escaneo, etc. Repite este esquema de reconfiguración hasta superar la frecuencia máxima de 2700 Mhz. En este caso comenzará a 15MHz que es la frecuencia más baja soportada.
 
 ![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/Example2Result.png)
@@ -38,7 +37,7 @@ Un par de símbolos #define constantes permite diferentes configuraciones del mi
 * _SPAN_KHZ: Span en KHz para el ánalisis en frecuencia que realiza el código
 * _SWEEPS: Número de barridos para cada configuración
 
-La principal diferencia (en código) con el ejemplo más simple es esta nueva condición _if en la que terminamos modificando la configuración usando la función `g_objRF.sendNewConfig (nStartFreqKHZ, nEndFreqKHZ)`:
+La principal diferencia (en código) con el ejemplo más simple es esta nueva clausula _if_ en la que terminamos modificando la configuración usando la función `g_objRF.sendNewConfig (nStartFreqKHZ, nEndFreqKHZ)`:
 
 ```C++
         if (bChangeConfig == true)

@@ -121,7 +121,7 @@ Example:
 ```
 ### Function `void changeNumberSteps(uint16_t nSteps)`
 
-Change the number of steps in frequency for optimum processing. The greater number of steps, the greater the RBW, but the longer processing time is required and more RAM is required to store all the steps. Recommended for Arduino DUE - 512 points. Recommended for Seeeduino - 240 points. As a clarifying note, and for users who know and work with the RF Explorer family; [Handheld devices](www.rf-explorer.com/models) have a fixed number of steps of 112.
+Change the number of steps in frequency for optimum processing. The greater number of steps, the greater the RBW, but the longer processing time is required and more RAM is required to store all the steps. Recommended for Arduino DUE - 512 points. Recommended for Seeeduino - 240 points. As a clarifying note, and for users who know and work with the RF Explorer family; [Handheld devices](http://www.rf-explorer.com/models) have a fixed number of steps of 112.
 
 | Parameter | Type | Description |
 |---|---|---|

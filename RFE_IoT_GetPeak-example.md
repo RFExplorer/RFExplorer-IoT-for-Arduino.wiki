@@ -6,7 +6,7 @@ Initializes the RF module, then request configuration details and check for peak
 
 ## How to run it
 
-Upload the RFE_IoT_GetPeak example into the Arduino DUE and see the results in the Arduino Serial Monitor.
+Upload the RFE_IoT_GetPeak example into the Arduino Due and see the results in the Arduino Serial Monitor.
 
 _Optional_: A signal source such as RF Explorer Signal Generator, tuned at 1.2GHz will be useful to show actual signal activity.
 

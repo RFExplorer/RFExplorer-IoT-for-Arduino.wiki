@@ -1,12 +1,14 @@
-This is a more complex example of using RF Explorer 3G+ IoT, based on [RFE_IoT_GetPeak example](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example).
+This is a more advanced example of using RF Explorer 3G+ IoT, based on [RFE_IoT_GetPeak example](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example).
 
-The main limitation of RFE_IoT_GetPeak is the selection of frequency range, used by default and not actually selected by the Arduino sketch.
+The main limitation of RFE_IoT_GetPeak is the selection of frequency range. In that example used default configuration and not actually selected by the Arduino sketch.
 
 ## What it does
 
 This sketch configures multiple different scan start/stop frequency ranges, iteratively displaying captured peak signal result on each one of them.
 
-It starts on lowest possible frequency range of 15MHz and, using a span of 10MHz, will do a few configurable sweeps, then will increment to next slot (15+10=25MHz) starting all over again till gets up to 2700MHz max supported frequency.
+The example begins with the default configuration of the analyzer, then increases the range of Span, configured by the user, to establish the analysis.
+
+For example at the lowest possible frequency (15MHz) and, using a 10MHz span, it does a sequence of sweeps. It then increases range to the next slot (15 + 10 = 25MHz) and continue scanning. It will continue to the maximum frequency of 2700MHz, at which time it will be reconfigured to 15MHz and run the same algorithm. It is a general spectrum analysis.
 
 ## How to run it
 
@@ -18,12 +20,11 @@ As depicted below, the output on the Serial Monitor includes the following infor
 
 * IoT Library header and version
 * A print report indicating _New Config_ while the module is reporting current configuration
-* A couple of print details with start/stop frequency scan range as defined by the current default settings in the RF module.
-* A reconfigured range reusing the same default start frequency, but limited to 10Mhz span so scan will be now 1.190 - 1.200GHz.
-* A couple of scans on this new range
-* A reconfigured range reusing last stop frequency and using it as new start frequency, so new scan will be 1.200 - 1.210GHz
-* Repeat this reconfiguration scheme till reaches to 2700 Mhz and then start at 15MHz which is the lowest supported frequency.
-* etc
+* A couple of print details with start/stop frequency scan range as defined by the current default settings in the RF module. The default setting is set to 1.180 - 1.220 GHz.
+* Scans on this range according to the _SWEEP constant which in this case is at 2. Therefore ensures that at least two scans will be performed on this frequency range. It analyzes the received data and shows the amplitude value of the highest frequency found.
+* A reconfigured range reusing the same default start frequency (1,180GHz) but it adds 10MHz to create nStartFreqKHZ. The Span is configured by a constant of 10Mhz so scan will be now 1,190 - 1,200GHz.
+* It performs two scans, analyzes the data received and displays the maximum value.
+* New configuration, scanning, new configuration, scanning, etc. Repeat this reconfiguration scheme until it exceeds the maximum frequency of 2700 Mhz. In this case it start at 15MHz which is the lowest frequency supported.
 
 ![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/Example2Result.png)
 
@@ -34,7 +35,7 @@ A couple of constant #define symbols allows different configuration of the same 
 * _SPAN_KHZ: span scan in MHZ to use in the code
 * _SWEEPS: Number of sweeps for each configuration
 
-The main difference (in code) with the simpler example is this new _if clause_ where we end up changing the configuration by using the `g_objRF.sendNewConfig(nStartFreqKHZ, nEndFreqKHZ)` function:
+The main difference (in code) with [the simpler example] (https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example) is this new _if clause_ where we end up changing the configuration by using the `g_objRF.sendNewConfig(nStartFreqKHZ, nEndFreqKHZ)` function:
 
 ```C++
         if (bChangeConfig == true)

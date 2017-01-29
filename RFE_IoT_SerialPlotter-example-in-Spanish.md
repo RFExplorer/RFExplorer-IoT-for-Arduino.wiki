@@ -39,8 +39,7 @@ Podemos observar que no existe ninguna señal ya que los valores detectados est�
 Un par de constantes #define permiten infinidad de configuraciones del mismo sketch. Las constantes permiten seleccionar la frecuencia de inicio (_START_FREQ_KHZ) y la de parada (_STOP_FREQ_KHZ).
 La frecuencia se establece en KHz para trabajar con el RF Explorer 3G+ IoT.
 
-Dichas constantes están protegidas para seleccionar el rango factible del analizador. Otras constantes denominadas _MIN_FREQUENCY_KHZ y _MAX_FREQUENCY_KHZ están almacenadas en la librería RFExplorer 3G+ IoT y, contienen los valores de frecuencia 
-mínimo y máximo del dispositivo. El siguiente código da un error de compilación si se superan esos márgenes en frecuencia.
+Dichas constantes están protegidas para seleccionar el rango factible del analizador. Otras constantes denominadas _MIN_FREQUENCY_KHZ y _MAX_FREQUENCY_KHZ están almacenadas en la librería RFExplorer 3G+ IoT y, contienen los valores de frecuencia mínimo y máximo del dispositivo. El siguiente código da un error de compilación si se superan esos márgenes en frecuencia.
 
 
 ```C++
@@ -94,7 +93,7 @@ que el contenido de ese mensaje sea un barrido en frecuencia (_SWEEP_MESSAGE) y 
 En el siguiente y último estado vamos a representar esa información recibida punto a punto. En el SerialPlotter se establece el valor de amplitud con el siguiente código:
 
 ```C++
-	    for (short int nIndexStep = 0; nIndexStep<g_objRF.getConfiguration()->getFreqSpectrumSteps(); nIndexStep++)
+    for (short int nIndexStep = 0; nIndexStep<g_objRF.getConfiguration()->getFreqSpectrumSteps(); nIndexStep++)
     {
         //Print every step of sweep data into Serial Plotter
         g_objRF.getMonitorSerial().println(g_objRF.getSweepData()->getAmplitudeDBM(nIndexStep)); 
@@ -103,18 +102,16 @@ En el siguiente y último estado vamos a representar esa información recibida p
  
 Esta amplitud se coloca en el Eje Y. El Eje X se establece en función del envío de la amplitud. El valor de la muestra 0, muestra 1,... hasta la n.
  
-Los ejes son establecidos automáticamente enviando dos códigos con valores cercanos a los límites de los ejes. Esta es la razón por la que al inicio de la gráfica aparecen, aunque disimuladas, dos lineas verticales.
+Los ejes son establecidos automáticamente enviando dos códigos con valores cercanos a los límites de los ejes. Esta es la razón por la que al inicio de la gráfica aparecen, aunque disimuladas, dos líneas verticales.
 
 ```C++
     g_objRF.getMonitorSerial().println(-35);
     g_objRF.getMonitorSerial().println(-105);
-
 ```
 
-Lo último que se va a realizar en nuestro código es colocar el RF Explorer 3G+ IoT en modo shutdown, con el método sleep() y, finalizar el programa. No continuamos escaneando porque la version actual del Serial Plotter de Arduino no permite borrar y volver a dibujar.
+Lo último que se va a realizar en nuestro código es colocar el RF Explorer 3G+ IoT en modo shutdown, con el método sleep() y, finalizar el programa. No continuamos escaneando porque la versión actual del Serial Plotter de Arduino no permite borrar y volver a dibujar.
 
 ```C++
     g_objRF.sleep(); 
     while(1);
-
 ```

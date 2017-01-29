@@ -67,3 +67,42 @@ These wait status code is easily identified by a pair of calls to updateBuffer()
 ```
 
 In the above code, the state is satisfied when the message received was a _CONFIG_MESSAGE, as well as the processed message was successfully compared to _RFE_SUCCESS. To get additional details on available messages and return values, please visit [RF Explorer 3G+ IoT library reference](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/Library-reference)
+
+Right after the condition is met, the sketch code will send a new configuration to the IoT board with a call to sendNewConfig() function.
+
+```C++
+    //Send Command to change RF module configuration
+    g_objRF.sendNewConfig(_START_FREQ_KHZ, _STOP_FREQ_KHZ);     
+```
+
+We now need to wait for the new configuration to arrive as otherwise may use upcoming sweeps from older configuration. We use exactly same waiting loop approach. After receiving the new configuration we can now read the first sweep and send it to the SerialPlotter.
+
+To wait for the sweep to arrive, we use an equivalent wait loop but, in this case, we need to check for a valid _SWEEP_MESSAGE.
+
+```C++
+    do
+    {
+        g_objRF.updateBuffer();
+        g_nProcessResult = g_objRF.processReceivedString();  
+    } 
+    while (!((g_nProcessResult == _RFE_SUCCESS) && (g_objRF.getLastMessage() == _SWEEP_MESSAGE) && g_objRF.isValid()));
+```
+
+The Arduino SerialPlotter expect Y integer values to be feed so we just do that for every data point inside the received sweep.
+
+```C++
+    for (short int nIndexStep = 0; nIndexStep<g_objRF.getConfiguration()->getFreqSpectrumSteps(); nIndexStep++)
+    {
+        //Print every step of sweep data into Serial Plotter
+        g_objRF.getMonitorSerial().println(g_objRF.getSweepData()->getAmplitudeDBM(nIndexStep)); 
+    }
+```
+
+As described earlier, in order to scale the Y axis in a way all captures are displayed the same way, we send a first line with values between -105dBm and -35dBm which seems to work fine. If not doing this, the SerialPlotter will autoscale data - you can try different values or even removal of these lines if prefer a different visual approach.
+
+```C++
+    g_objRF.getMonitorSerial().println(-35);
+    g_objRF.getMonitorSerial().println(-105);
+```
+
+Another limitation in the Arduino SerialPlotter is the lack of a command to clean and repaint the screen. The traced signal will remain in the SerialPlotter till you close and open it again. Therefore we added a final line of code in the sketch to put the RF Explorer 3G+ IoT board into sleep (low power consumption mode) and stop scanning to avoid adding more consecutive scan data into the same SerialPlotter display.

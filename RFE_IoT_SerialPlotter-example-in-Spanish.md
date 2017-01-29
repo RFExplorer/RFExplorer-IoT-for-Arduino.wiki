@@ -23,7 +23,7 @@ Como se muestra en la imagen, la salida en el Serial Plotter incluye la siguient
 
 * La curva de color azul formado por el conjunto de muestras capturadas.
 * En el eje Y, la potencia en dBm que capta nuestro dispositivo. Tenemos un suelo de ruido en -105dBm y una fuerte señal sinusoidal en la frecuencia central a -28dBm
-* En el eje X, el número total de muestras que definen la resolución. En nuestro caso podemos ver que se acerca al valor de 240 muestras. La muestra 0 correcpondería al valor inicial que hemos determinado como ejemplo (902Mhz )y la muestra 240 al valor último (928Mhz). Determin
+* En el eje X, el número total de muestras que definen la resolución. En nuestro caso podemos ver que se acerca al valor de 240 muestras. La muestra 0 correcpondería al valor inicial que hemos determinado como ejemplo (902Mhz )y la muestra 240 al valor último (928Mhz).
 
 El SerialPlotter no permite hasta la versión actual, (IDE 1.8.1) establecer el valor ni unidades de los ejes. No es posible hasta el momento colocar un rango de frecuencias en los ejes. 
 Más información sobre cómo se realiza la visualización en el apartado: [Descripción detallada del código fuente](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_SerialPlotter-example-in-Spanish#descripci%C3%B3n-detallada-del-c%C3%B3digo-fuente)

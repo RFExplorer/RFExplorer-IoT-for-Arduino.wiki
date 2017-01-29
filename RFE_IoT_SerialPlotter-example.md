@@ -24,7 +24,7 @@ Details on how to interpret the graphical data below:
 * The X axis display the ordinal samples, as they get captured in the RF sweep by the IoT board. Unfortunately the Arduino SerialPlotter does not allow to label or scale the X axis in any different way. In the image below, the display includes 240 sample points corresponding to 902 to 928Mhz.
 * The SerialPlotter does not include any adjust on the scale, therefore we manually include a first vertical line to setup the Y axis limit. This first vertical line at sample 0 point is not an actual signal, but a SerialPlotter artifact.
 
-More details on how the Serial Plotter is used to display those values in the next section [Detailed source code description](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_SerialPlotter-example#Detailed-source-code-description).
+More details on how the Serial Plotter is used to display those values in the next section [Detailed source code description](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_SerialPlotter-example#detailed-source-code-description).
 
 Keeping the SMA port without input signal shows the device noise floor in the range of about -105dBm.
 

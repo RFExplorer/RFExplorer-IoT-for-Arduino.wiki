@@ -14,3 +14,13 @@ Load the RFE_IoT_SerialPlotter in the Arduino and display results using the Ardu
 ## Expected results
 
 Using a direct connection (for instance with the [RF Explorer Signal Generator](http://j3.rf-explorer.com/60-rfe/specifications/132-rf-explorer-signal-generator-rfe6gen-specification)) tuned at 915MHz and configured for a power of -28.5dBm, we will get the below depicted image.
+
+![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/Arduino_SerialPlotter_915Mhz.png)
+
+Details on how to interpret the graphical data below:
+
+* The blue trace depict the RF sweep data captured
+* The Y axis displays scale in dBm. The image displays a noise floor in the range of about -105dBm, and a peak signal at -28dBm.
+* The X axis display the ordinal samples, as they get captured in the RF sweep by the IoT board. Unfortunately the Arduino SerialPlotter does not allow to label or scale the X axis in any different way. In the image below, the display includes 240 sample points corresponding to 902 to 928Mhz.
+
+More details on how the Serial Plotter is used to display those values: 

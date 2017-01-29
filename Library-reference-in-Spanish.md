@@ -11,8 +11,9 @@ La librería RF Explorer IoT para Arduino ha sido creada para utilizar toda la p
 
 Recomendamos los siguientes ejemplos para entender mejor el uso de la librería.
 
-* [Ejemplo RFE_IoT_GetPeak](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example-in-Spanish)
-* [Ejemplo RFE_IoT_SweepAndChangeConfig](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_SweepsAndChangeConfig-example-in-Spanish)
+* [Ejemplo RFE IoT GetPeak](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_GetPeak-example-in-Spanish)
+* [Ejemplo RFE IoT SweepAndChangeConfig](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_SweepsAndChangeConfig-example-in-Spanish)
+* [Ejemplo RFE IoT SerialPlotter](https://github.com/RFExplorer/RFExplorer-IoT-for-Arduino/wiki/RFE_IoT_SerialPlotter-example-in-Spanish)
 
 La estructura de funcionamiento sigue el mismo sistema que todos los sketch para Arduino: el uso de las funciones estándar `setup()` y `loop()`. 
 

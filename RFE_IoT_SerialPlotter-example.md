@@ -20,7 +20,29 @@ Using a direct connection (for instance with the [RF Explorer Signal Generator](
 Details on how to interpret the graphical data below:
 
 * The blue trace depict the RF sweep data captured
-* The Y axis displays scale in dBm. The image displays a noise floor in the range of about -105dBm, and a peak signal at -28dBm.
+* The Y axis displays scale in dBm. The image displays a noise floor in the range of about -105dBm, and a peak signal at -28dBm around the center of the sweep.
 * The X axis display the ordinal samples, as they get captured in the RF sweep by the IoT board. Unfortunately the Arduino SerialPlotter does not allow to label or scale the X axis in any different way. In the image below, the display includes 240 sample points corresponding to 902 to 928Mhz.
+* The SerialPlotter does not include any adjust on the scale, therefore we manually include a first vertical line to setup the Y axis limit. This first vertical line at sample 0 point is not an actual signal, but a SerialPlotter artifact.
 
 More details on how the Serial Plotter is used to display those values: 
+
+Keeping the SMA port without input signal shows the device noise floor in the range of about -105dBm.
+
+![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/Arduino_SerialPlotter_NoiseFloor915.png)
+
+## Detailed source code description
+
+We included two #define values to easily reconfigure the sketch to any arbitrary start/stop sweep configuration, just playing with different values of _START_FREQ_KHZ and _STOP_FREQ_KHZ.
+Note the frequency is expressed in KHZ to help on using integer numbers and still offer the maximum resolution.
+
+These two constant defined values are protected and compared against the _MIN_FREQUENCY_KHZ and _MAX_FREQUENCY_KHZ available in the RF Explorer 3G+ IoT Arduino library. These values help to detect any wrong setting in the sketch if introduced by mistake.
+
+```C++
+	#if _START_FREQ_KHZ>=_STOP_FREQ_KHZ
+	  #error PLEASE SPECIFY VALID FREQUENCY RANGE
+	#endif
+
+	#if ((_START_FREQ_KHZ < _MIN_FREQUENCY_KHZ) || (_STOP_FREQ_KHZ>_MAX_FREQUENCY_KHZ))
+	  #error PLEASE SPECIFY VALID FREQUENCY RANGE
+	#endif
+```

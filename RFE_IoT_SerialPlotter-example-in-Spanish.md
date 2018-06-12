@@ -15,7 +15,7 @@ Cargue el ejemplo RFE_IoT_SerialPlotter en el Arduino Due y vea los resultados e
 
 ## Resultados esperados
 
-Al conectar una señal a la frecuencia de 915MHz y a una potencia de 28.5dBm obtendremos la siguiente imagen. Puede utilizar el siguiente generador de señal: [RFE6GEN](http://j3.rf-explorer.com/60-rfe/specifications/132-rf-explorer-signal-generator-rfe6gen-specification).
+Al conectar una señal a la frecuencia de 915MHz y a una potencia de -28.5dBm obtendremos la siguiente imagen. Puede utilizar el siguiente generador de señal: [RFE6GEN](http://j3.rf-explorer.com/60-rfe/specifications/132-rf-explorer-signal-generator-rfe6gen-specification).
 
 ![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/Arduino_SerialPlotter_915Mhz.png)
 

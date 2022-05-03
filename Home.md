@@ -4,9 +4,9 @@ The RF Explorer IoT library enables advanced sketch to control IoT modules.
 
 ![](http://j3.rf-explorer.com/images/stories/RFExplorer/IoT/RFE_IOT_DUE_small_transparent.png)
 
-Currently supported module:
+Order online:
 
-* RF Explorer 3G+ IoT for Arduino: [link](https://www.seeedstudio.com/RF-Explorer-3G%2B-IoT-Shield-for-Arduino-p-2769.html)
+* RF Explorer 3G+ IoT for Arduino: [link](https://www.digikey.com/en/products/detail/seeed-technology-co-ltd/114990813/6578354)
 
 ## High level documentation and examples
 
